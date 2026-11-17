@@ -15,7 +15,102 @@
 <meta name="theme-color" content="#0B1F52">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Salaar Tours & Travels", "url": "https://salar-murex.vercel.app/", "image": "https://salar-murex.vercel.app/images/urbania-hero.jpg", "logo": "https://salar-murex.vercel.app/images/urbania-hero.jpg", "telephone": "+91-9585740154", "email": "salaar.toursandtravels@gmail.com", "priceRange": "₹₹", "address": {"@type": "PostalAddress", "addressLocality": "Puducherry", "addressRegion": "Puducherry", "postalCode": "605001", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 11.9416, "longitude": 79.8083}, "areaServed": ["Puducherry", "Auroville", "Cuddalore", "Villupuram", "Chennai", "Tamil Nadu", "Kerala", "Karnataka"], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "contactPoint": [{"@type": "ContactPoint", "telephone": "+91-9585740154", "contactType": "reservations", "availableLanguage": ["Tamil", "English"]}, {"@type": "ContactPoint", "telephone": "+91-9790356335", "contactType": "reservations"}], "makesOffer": [{"@type": "Offer", "name": "Outstation per km (below 300 km)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "38", "priceCurrency": "INR", "unitText": "km"}}, {"@type": "Offer", "name": "Outstation daily package", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6500", "priceCurrency": "INR", "unitText": "day"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the tempo traveller rent in Pondicherry?", "acceptedAnswer": {"@type": "Answer", "text": "The Force Urbania 16+1 costs ₹38 per km for single-day trips below 300 km, or ₹6,500 per day plus ₹18 per km (minimum 300 km a day) for longer trips. Toll, parking and permits are extra."}}, {"@type": "Question", "name": "How many people can travel in the Urbania?", "acceptedAnswer": {"@type": "Answer", "text": "16 passengers plus the driver, with luggage space."}}, {"@type": "Question", "name": "Do you do Chennai airport pickup and drop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Chennai airport transfers from Pondicherry at any hour."}}, {"@type": "Question", "name": "Are toll and parking included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Toll, parking, entry fees and permits are charged at actual cost."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date on the website and book on WhatsApp, or call 9585740154 or 9790356335."}}]}</script>
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== v5: colour world, glow, dock, studio ===== */
+:root{--g1:#0E7490;--g2:#6D28D9;--g3:#BE185D;--g4:#B45309;--au-op:.22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#22D3EE;--g2:#A78BFA;--g3:#F472B6;--g4:#FBBF24;--au-op:.30}}
+:root[data-theme="dark"]{--g1:#22D3EE;--g2:#A78BFA;--g3:#F472B6;--g4:#FBBF24;--au-op:.30}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+/* drifting colour field behind the page */
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:var(--au-op)}
+.aurora i:nth-child(1){background:#22D3EE;left:-18vmax;top:10vh}
+.aurora i:nth-child(2){background:#A78BFA;right:-20vmax;top:40vh}
+.aurora i:nth-child(3){background:#F472B6;left:20vw;top:110vh}
+.aurora i:nth-child(4){background:#FBBF24;right:5vw;top:-25vmax;opacity:calc(var(--au-op)*.7)}
+@media (prefers-reduced-motion:no-preference){
+  .aurora i:nth-child(1){animation:drift1 28s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){animation:drift2 34s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){animation:drift1 40s ease-in-out infinite alternate-reverse}
+  .aurora i:nth-child(4){animation:drift2 30s ease-in-out infinite alternate-reverse}
+}
+@keyframes drift1{to{transform:translate(28vw,-30vh) scale(1.25)}}
+@keyframes drift2{to{transform:translate(-26vw,25vh) scale(.85)}}
+.tariff-bg{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,color-mix(in srgb,var(--g2) 18%,transparent),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.cursor-glow.on{opacity:1}
+
+/* colour accents */
+.sec-head .eyebrow,.opt-card .opt{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.sec-head h2::after{content:"";display:block;height:4px;width:84px;margin-top:.7rem;border-radius:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));background-size:200% 100%}
+.chap h1 em,.chap h2 em{background:linear-gradient(90deg,#FFD21F,#FF9E3D,#FF6FB5,#FFD21F);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marquee{background:linear-gradient(90deg,#FBBF24,#F472B6,#A78BFA,#22D3EE,#FBBF24);background-size:200% 100%}
+.marquee span::after{color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .sec-head h2::after,.chap h1 em,.chap h2 em,.marquee{animation:flow 6s linear infinite}
+}
+@keyframes flow{to{background-position:-200% 0}}
+
+/* glowing borders on cards and panels */
+.panel,.tcard,.dcard{position:relative}
+.panel::before,.tcard::before,.dcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--ang),var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.panel:hover::before,.tcard:hover::before,.dcard:hover::before,.dcard.sel::before{opacity:1}
+@media (prefers-reduced-motion:no-preference){.panel::before,.tcard::before,.dcard::before{animation:spinang 5s linear infinite}}
+@keyframes spinang{to{--ang:360deg}}
+.btn-gold{background:linear-gradient(100deg,#FFD21F,#FFB020 45%,#FF8A3D);position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){.btn-gold:hover::after{transition:transform .8s ease;transform:translateX(120%)}}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* hero world tints */
+.stick[data-world="glow"]::before{background:linear-gradient(90deg,rgba(18,4,46,.85) 0%,rgba(18,4,46,.45) 36%,rgba(18,4,46,0) 64%)}
+.stick[data-world="monsoon"]::before{background:linear-gradient(90deg,rgba(18,24,32,.82) 0%,rgba(18,24,32,.45) 36%,rgba(18,24,32,0) 64%)}
+.stick[data-world="sunrise"]::before{background:linear-gradient(90deg,rgba(40,20,70,.78) 0%,rgba(40,20,70,.4) 36%,rgba(40,20,70,0) 64%)}
+
+/* hero control dock */
+.dock{position:absolute;right:92px;bottom:20px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:.45rem;max-width:calc(100% - 300px)}
+.drow{display:flex;align-items:center;gap:.4rem;padding:.35rem;border-radius:999px;background:rgba(6,10,30,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.drow::-webkit-scrollbar{display:none}
+.dlab{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);padding-inline:.5rem .2rem;flex:none}
+.drow .chip{flex:none;background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:.45rem .8rem}
+.drow .chip:hover{background:rgba(255,255,255,.1)}
+.drow .chip[aria-pressed="true"]{background:#fff;color:#0B1638;border-color:#fff}
+.drow .chip i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 8px var(--c1);flex:none}
+.flash{position:absolute;inset:0;pointer-events:none;background:#dfe8ff;opacity:0;z-index:-1;mix-blend-mode:screen}
+@media (max-width:860px){
+  .dock{left:12px;right:84px;bottom:12px;max-width:none;align-items:stretch}
+  .dlab{display:none}
+  .rail{bottom:120px}
+}
+
+/* showroom studio */
+.stage.scene-sunset{background:linear-gradient(180deg,#FF9A5A 0%,#E2557A 45%,#4B2475 100%)}
+.stage.scene-neon{background:radial-gradient(120% 90% at 50% 25%,#2A0E5C,#0A0420 70%)}
+.stage.scene-sunset .stagebar small,.stage.scene-neon .stagebar small{color:rgba(255,255,255,.8)}
+.studio{display:grid;gap:.9rem;margin-top:1rem;padding:1.1rem 1.2rem;border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line)}
+.sgrp{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+.sgrp .dlab{color:var(--muted);padding-left:0;min-width:3.6rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.45rem}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);background:var(--c);box-shadow:0 0 0 1.5px var(--line),inset 0 -6px 10px rgba(0,0,0,.25),inset 0 6px 8px rgba(255,255,255,.35);cursor:pointer;transition:transform .2s}
+.sw:hover{transform:scale(1.12)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--g2),0 0 14px var(--g2),inset 0 -6px 10px rgba(0,0,0,.25),inset 0 6px 8px rgba(255,255,255,.35)}
+.sgrp .chip{background:var(--surface-2);color:var(--ink);border-color:var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;padding:.45rem .8rem}
+.sgrp .chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+.paintname{font-size:.85rem;color:var(--muted);flex-basis:100%}
+
+/* seat picker */
+.bus button.s{cursor:pointer;font:inherit;font-size:.62rem;font-weight:700;padding:0;transition:transform .15s,background .2s}
+.bus button.s:hover{transform:translateY(-2px)}
+.bus button.s[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff;box-shadow:0 4px 12px -4px var(--g2)}
+.seatpick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.88rem;color:var(--muted)}
+.seatpick b{color:var(--ink)}
+.seatpick button{font:600 .82rem var(--body);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+</style>
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -460,6 +555,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
 </svg>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cursor-glow" id="cglow" aria-hidden="true"></div>
 <header class="top" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Salaar Tours and Travels home"><b>SALAAR</b><span>TOURS &amp; TRAVELS</span></a>
@@ -520,9 +617,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button type="button" data-go="3"><span>24/7</span><i></i></button>
     </nav>
     <div class="speedo" aria-hidden="true"><b id="kmh">0</b><span>KM/H</span></div>
-    <div class="hctrl">
-      <button type="button" class="chip" id="night" aria-pressed="false">☾ Night drive</button>
-      <button type="button" class="chip" id="pause" aria-pressed="false">Pause</button>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="dock" role="toolbar" aria-label="Scene controls">
+      <div class="drow" role="group" aria-label="World">
+        <span class="dlab">World</span>
+        <button type="button" class="chip wchip" data-world="golden" aria-pressed="true"><i style="--c1:#FFB347;--c2:#3D4F9A"></i>Golden hour</button>
+        <button type="button" class="chip wchip" data-world="sunrise" aria-pressed="false"><i style="--c1:#FFB59E;--c2:#8FA6E0"></i>Sunrise</button>
+        <button type="button" class="chip wchip" data-world="monsoon" aria-pressed="false"><i style="--c1:#9AB0C8;--c2:#3A4656"></i>Monsoon</button>
+        <button type="button" class="chip wchip" data-world="night" aria-pressed="false"><i style="--c1:#6C8CFF;--c2:#08112E"></i>Night</button>
+        <button type="button" class="chip wchip" data-world="glow" aria-pressed="false"><i style="--c1:#00E5FF;--c2:#B517FF"></i>Glow world</button>
+      </div>
+      <div class="drow" role="group" aria-label="Camera">
+        <span class="dlab">Camera</span>
+        <button type="button" class="chip cchip" data-cam="cinema" aria-pressed="true">Cinematic</button>
+        <button type="button" class="chip cchip" data-cam="drone" aria-pressed="false">Drone</button>
+        <button type="button" class="chip cchip" data-cam="driver" aria-pressed="false">Driver seat</button>
+        <button type="button" class="chip" id="pause" aria-pressed="false">Pause</button>
+      </div>
     </div>
   </div>
 </section>
@@ -534,7 +645,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <section id="vehicle" aria-labelledby="h-veh">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">3D showroom</p><h2 id="h-veh">Walk around the van before you book</h2><p>Drag to turn the Force Urbania all the way round. Open the sliding door, switch on the lights.</p></div>
+    <div class="sec-head rv"><p class="eyebrow">3D showroom</p><h2 id="h-veh">Walk around the van before you book</h2><p>Drag to turn the Force Urbania all the way round. Open the sliding door, switch on the lights, try a paint colour or change the scene.</p></div>
     <div class="showroom">
       <div class="rv">
         <div class="stage" id="stage">
@@ -552,6 +663,33 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
             </div>
           </div>
         </div>
+        <div class="studio">
+          <div class="sgrp"><span class="dlab">Paint</span>
+            <div class="swatches" role="group" aria-label="Paint colour">
+              <button type="button" class="sw" data-paint="f4f5f7" data-name="Pearl white · our van's real colour" style="--c:#F4F5F7" aria-pressed="true" aria-label="Pearl white"></button>
+              <button type="button" class="sw" data-paint="1f5fbf" data-name="Ocean blue · preview only" style="--c:#1F5FBF" aria-pressed="false" aria-label="Ocean blue"></button>
+              <button type="button" class="sw" data-paint="ff7a1a" data-name="Sunset orange · preview only" style="--c:#FF7A1A" aria-pressed="false" aria-label="Sunset orange"></button>
+              <button type="button" class="sw" data-paint="0f9d6b" data-name="Emerald · preview only" style="--c:#0F9D6B" aria-pressed="false" aria-label="Emerald"></button>
+              <button type="button" class="sw" data-paint="c8102e" data-name="Ruby red · preview only" style="--c:#C8102E" aria-pressed="false" aria-label="Ruby red"></button>
+              <button type="button" class="sw" data-paint="7b2cbf" data-name="Royal violet · preview only" style="--c:#7B2CBF" aria-pressed="false" aria-label="Royal violet"></button>
+              <button type="button" class="sw" data-paint="1a1d2b" data-name="Midnight · preview only" style="--c:#1A1D2B" aria-pressed="false" aria-label="Midnight"></button>
+            </div>
+            <span class="paintname" id="paintname">Pearl white · our van's real colour</span>
+          </div>
+          <div class="sgrp" role="group" aria-label="Scene"><span class="dlab">Scene</span>
+            <button type="button" class="chip" data-scene="studio" aria-pressed="true">Studio</button>
+            <button type="button" class="chip" data-scene="sunset" aria-pressed="false">Sunset</button>
+            <button type="button" class="chip" data-scene="neon" aria-pressed="false">Neon</button>
+          </div>
+          <div class="sgrp" role="group" aria-label="View"><span class="dlab">View</span>
+            <button type="button" class="chip" data-view="three" aria-pressed="true">3/4</button>
+            <button type="button" class="chip" data-view="front" aria-pressed="false">Front</button>
+            <button type="button" class="chip" data-view="side" aria-pressed="false">Side</button>
+            <button type="button" class="chip" data-view="door" aria-pressed="false">Door side</button>
+            <button type="button" class="chip" data-view="rear" aria-pressed="false">Rear</button>
+            <button type="button" class="chip" data-view="top" aria-pressed="false">Top</button>
+          </div>
+        </div>
       </div>
       <div class="rv">
         <dl class="specs" style="margin-top:0">
@@ -565,6 +703,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div class="seatmap">
           <p class="opt">Seat layout · 16 + 1 (typical)</p>
           <div class="bus" id="bus" aria-label="Seat layout: driver and one front passenger, then five rows of three seats"></div>
+          <div class="seatpick"><span>Tap seats to plan your group: <b id="seatcount">0</b> of 16 selected</span><button type="button" id="seatuse">Use in booking</button></div>
           <div class="seatnote"><span><i style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px"></i> Driver</span><span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--navy);border-radius:2px"></i> Passenger</span></div>
         </div>
       </div>
@@ -957,9 +1096,21 @@ document.querySelectorAll(".tcard .big, .coupon .big").forEach(el=>{
 });
 
 /* seat map */
-(function(){ let h='<span class="door">Front</span><span class="s">1</span><span class="s gap"></span><span class="s gap"></span><span class="s d">D</span>', n=2;
-  for(let r=0;r<5;r++) h+=`<span class="s">${n++}</span><span class="s gap"></span><span class="s">${n++}</span><span class="s">${n++}</span>`;
-  $("bus").innerHTML=h+'<span class="door">Rear · luggage</span>'; })();
+(function(){ const sb=k=>`<button type="button" class="s" aria-pressed="false" aria-label="Seat ${k}">${k}</button>`;
+  let h='<span class="door">Front</span>'+sb(1)+'<span class="s gap"></span><span class="s gap"></span><span class="s d">D</span>', n=2;
+  for(let r=0;r<5;r++){ h+=sb(n++)+'<span class="s gap"></span>'+sb(n++)+sb(n++); }
+  $("bus").innerHTML=h+'<span class="door">Rear · luggage</span>';
+  const cnt=()=>$("bus").querySelectorAll('button[aria-pressed="true"]').length;
+  $("bus").addEventListener("click",e=>{ const b=e.target.closest("button.s"); if(!b) return; b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true"); $("seatcount").textContent=cnt(); });
+  $("seatuse").onclick=()=>{ const c=cnt(); if(c){ $("b-pax").value=c; $("b-pax").dispatchEvent(new Event("input",{bubbles:true})); } $("book").scrollIntoView({behavior:RM?"auto":"smooth"}); };
+})();
+
+/* cursor glow + button ripples */
+if(!RM && matchMedia("(pointer:fine)").matches){ const g=$("cglow"); let on=false;
+  addEventListener("pointermove",e=>{ g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; if(!on){ g.classList.add("on"); on=true; } },{passive:true});
+  document.addEventListener("pointerleave",()=>{ g.classList.remove("on"); on=false; }); }
+document.addEventListener("pointerdown",e=>{ const b=e.target.closest(".btn"); if(!b||RM) return; const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height), s=document.createElement("span");
+  s.className="ripple"; s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`; b.appendChild(s); setTimeout(()=>s.remove(),650); });
 
 /* gallery parallax */
 const gimgs=[...document.querySelectorAll(".gal img")];
@@ -1189,9 +1340,16 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   const R=makeRenderer(cv,false); if(!R) return;
   const env=envFor(R);
   const scene=new T.Scene(), cam=new T.PerspectiveCamera(36,1,.1,700);
-  const DUSK={top:0x0b1f52,mid:0x3d4f9a,hor:0xf6a453,fog:0xd99a6a,hemi:.8,sun:1.9,fill:.5,head:.6,lamp:.4,sunCol:0xffd27a,bloom:.45,stars:0};
-  const NIGHT={top:0x01030b,mid:0x08112e,hor:0x1d2a58,fog:0x0d1530,hemi:.2,sun:.18,fill:.22,head:5,lamp:3.6,sunCol:0xe8eeff,bloom:1.05,stars:1};
-  let isNight=false,manual=false;
+  const WORLDS={
+    golden:{top:0x0b1f52,mid:0x3d4f9a,hor:0xf6a453,fog:0xd99a6a,fogN:45,fogF:260,hemi:.8,sun:1.9,sunL:0xffc488,fill:.5,head:.6,lamp:.4,sunCol:0xffd27a,sunS:80,sunY:16,bloom:.45,stars:0,win:0,sea:0x2a72a8,cloud:0xffc9a0,cloudOp:.75,leaf:0x2f7d3a,leafE:0x000000,bio:0,neon:0,rain:0,wet:0,flies:.35,beam:0},
+    sunrise:{top:0x2f4fa8,mid:0x8fa6e0,hor:0xffb59e,fog:0xf0b8b0,fogN:40,fogF:240,hemi:1.0,sun:1.6,sunL:0xffd0b0,fill:.6,head:.6,lamp:.2,sunCol:0xffe4b8,sunS:95,sunY:7,bloom:.55,stars:0,win:0,sea:0x4a86c0,cloud:0xffb8c8,cloudOp:.85,leaf:0x3a8a46,leafE:0x000000,bio:0,neon:0,rain:0,wet:0,flies:.25,beam:0},
+    monsoon:{top:0x2a3340,mid:0x4a5666,hor:0x7d8896,fog:0x6f7a88,fogN:16,fogF:150,hemi:.8,sun:.35,sunL:0xcfd8e6,fill:.45,head:3,lamp:1.6,sunCol:0x9aa6b4,sunS:1,sunY:30,bloom:.55,stars:0,win:.7,sea:0x3a5a6e,cloud:0x5a6470,cloudOp:.95,leaf:0x23663a,leafE:0x000000,bio:0,neon:0,rain:1,wet:1,flies:0,beam:.5},
+    night:{top:0x01030b,mid:0x08112e,hor:0x1d2a58,fog:0x0d1530,fogN:45,fogF:260,hemi:.2,sun:.18,sunL:0xb8c8ff,fill:.22,head:5,lamp:3.6,sunCol:0xe8eeff,sunS:26,sunY:70,bloom:1.05,stars:1,win:1.4,sea:0x0d2440,cloud:0x1c2546,cloudOp:.5,leaf:0x1a3a22,leafE:0x000000,bio:0,neon:0,rain:0,wet:.3,flies:.25,beam:1},
+    glow:{top:0x03021a,mid:0x1b0a52,hor:0x7b2cbf,fog:0x2c0f5e,fogN:30,fogF:230,hemi:.35,sun:.25,sunL:0xb08cff,fill:.35,head:3,lamp:2.2,sunCol:0xc9a8ff,sunS:150,sunY:58,bloom:1.35,stars:1,win:0,sea:0x062a4a,cloud:0x5a2a9a,cloudOp:.55,leaf:0x0b4a5a,leafE:0x00e5ff,bio:1,neon:1,rain:0,wet:.5,flies:1,beam:.6}
+  };
+  const DUSK=WORLDS.golden, CK=["top","mid","hor","fog","sunL","sunCol","sea","cloud","leaf","leafE"];
+  const S={}; for(const k in DUSK) S[k]=CK.includes(k)?new T.Color(DUSK[k]):DUSK[k];
+  let world="golden", wTarget=DUSK, wMoving=false, manual=false, flash=0, camMode="cinema";
   const skyU={top:{value:new T.Color(DUSK.top)},mid:{value:new T.Color(DUSK.mid)},hor:{value:new T.Color(DUSK.hor)}};
   scene.add(new T.Mesh(new T.SphereGeometry(500,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,
     vertexShader:"varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
@@ -1209,7 +1367,7 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   const noiseTex=(base,amp,extra)=>{ const t=canvasTex(512,256,(x,w,h)=>{ x.fillStyle=base; x.fillRect(0,0,w,h); const im=x.getImageData(0,0,w,h); for(let i=0;i<im.data.length;i+=4){ const n=(Math.random()-.5)*amp; im.data[i]+=n; im.data[i+1]+=n; im.data[i+2]+=n; } x.putImageData(im,0,0); extra&&extra(x,w,h); }); t.wrapS=t.wrapT=T.RepeatWrapping; return t; };
   const roadTex=noiseTex("#2c3039",28,(x,w,h)=>{ x.fillStyle="rgba(0,0,0,.16)"; [.17,.33,.62,.78].forEach(v=>x.fillRect(0,h*v,w,h*.06)); x.strokeStyle="rgba(0,0,0,.35)"; x.lineWidth=1.2; for(let k=0;k<7;k++){ let px=Math.random()*w,py=Math.random()*h; x.beginPath(); x.moveTo(px,py); for(let j=0;j<7;j++){ px+=(Math.random()-.3)*26; py+=(Math.random()-.5)*16; x.lineTo(px,py);} x.stroke(); } x.fillStyle="rgba(255,255,255,.05)"; for(let k=0;k<5;k++) x.fillRect(Math.random()*w,Math.random()*h,40+Math.random()*60,8+Math.random()*10); });
   roadTex.repeat.set(700/14,1);
-  { const m=new T.Mesh(new T.PlaneGeometry(700,8),new T.MeshStandardMaterial({map:roadTex,roughness:.82,metalness:0})); m.rotation.x=-Math.PI/2; m.receiveShadow=true; scene.add(m); } plane(700,.18,0xe8e8e8,-3.85,.005); plane(700,.18,0xe8e8e8,3.85,.005);
+  const roadMat=new T.MeshStandardMaterial({map:roadTex,roughness:.82,metalness:0}); { const m=new T.Mesh(new T.PlaneGeometry(700,8),roadMat); m.rotation.x=-Math.PI/2; m.receiveShadow=true; scene.add(m); } plane(700,.18,0xe8e8e8,-3.85,.005); plane(700,.18,0xe8e8e8,3.85,.005);
   plane(700,4,0x9a948a,-6,.02); plane(700,60,0x5f5a52,-38,-.02); { const st=noiseTex("#d8b888",34); st.repeat.set(700/10,2); const m=new T.Mesh(new T.PlaneGeometry(700,12),new T.MeshStandardMaterial({map:st,roughness:1})); m.rotation.x=-Math.PI/2; m.position.z=10; m.receiveShadow=true; scene.add(m); }
   const sandTexRef=null;
   const seaGeo=new T.PlaneGeometry(800,360,80,36), seaM=new T.MeshStandardMaterial({color:0x2a72a8,roughness:.3,metalness:.3,flatShading:true});
@@ -1254,6 +1412,30 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   const cloudTex=canvasTex(256,128,(x,w,h)=>{ for(let k=0;k<9;k++){ const cx=40+Math.random()*176, cy=50+Math.random()*40, r=26+Math.random()*30; const gr=x.createRadialGradient(cx,cy,0,cx,cy,r); gr.addColorStop(0,"rgba(255,255,255,.75)"); gr.addColorStop(1,"rgba(255,255,255,0)"); x.fillStyle=gr; x.fillRect(0,0,w,h); } });
   const cloudM=new T.SpriteMaterial({map:cloudTex,color:0xffc9a0,transparent:true,opacity:.75,fog:false,depthWrite:false}), clouds=[];
   for(let i=0;i<12;i++){ const c=new T.Sprite(cloudM); const sc=60+Math.random()*90; c.scale.set(sc,sc*.42,1); c.position.set(-260+i*48+Math.random()*30,28+Math.random()*50,200+Math.random()*180); scene.add(c); clouds.push(c); }
+  // bioluminescent plants (glow world)
+  const bioA=new T.MeshBasicMaterial({color:0x00e5ff}), bioB=new T.MeshBasicMaterial({color:0xff3df2}), bioC=new T.MeshBasicMaterial({color:0x7dff6a}), stemM=new T.MeshBasicMaterial({color:0x0a3a5a});
+  const bulbG=new T.SphereGeometry(.16,10,8), stemG=new T.CylinderGeometry(.03,.05,1,5), bios=[];
+  for(let x=-140;x<140;x+=2.2+Math.random()*2.5){ for(const zs of [1,-1]){ if(zs<0&&Math.random()<.5) continue;
+    const P=new T.Group(); const n=2+Math.floor(Math.random()*4), mats=[bioA,bioB,bioC];
+    for(let k=0;k<n;k++){ const hgt=.4+Math.random()*1.4, st=new T.Mesh(stemG,stemM); st.scale.y=hgt; st.position.set((Math.random()-.5)*.8,hgt/2,(Math.random()-.5)*.8); st.rotation.z=(Math.random()-.5)*.4; P.add(st);
+      const bl=new T.Mesh(bulbG,mats[(k+Math.floor(Math.random()*3))%3]); bl.position.set(st.position.x,hgt,st.position.z); bl.scale.setScalar(.7+Math.random()*.9); P.add(bl); }
+    P.position.z=zs>0?4.6+Math.random()*5:-7.2-Math.random()*4; P.userData.ph=Math.random()*6; P.scale.setScalar(.001); add(P,x); bios.push(P); } }
+  const neonM=[0x00e5ff,0xff3df2].map(c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));
+  [[3.95,0],[-3.95,1]].forEach(([z,i])=>{ const m=new T.Mesh(new T.PlaneGeometry(700,.22),neonM[i]); m.rotation.x=-Math.PI/2; m.position.set(0,.02,z); scene.add(m); });
+  // fireflies, spores and dust motes
+  const FN=innerWidth<700?500:1100, fPos=new Float32Array(FN*3), fCol=new Float32Array(FN*3), fPh=new Float32Array(FN), pal=[0x00e5ff,0xff3df2,0x7dff6a,0xffd166,0xa78bfa].map(c=>new T.Color(c));
+  for(let i=0;i<FN;i++){ fPos[i*3]=(Math.random()-.5)*120; fPos[i*3+1]=.3+Math.random()*11; fPos[i*3+2]=-18+Math.random()*34; const c=pal[i%pal.length]; fCol.set([c.r,c.g,c.b],i*3); fPh[i]=Math.random()*6.28; }
+  const fGeo=new T.BufferGeometry(); fGeo.setAttribute("position",new T.BufferAttribute(fPos,3)); fGeo.setAttribute("col",new T.BufferAttribute(fCol,3)); fGeo.setAttribute("ph",new T.BufferAttribute(fPh,1));
+  const fU={uT:{value:0},uX:{value:0},uOp:{value:.35},uMix:{value:0},uPR:{value:R.getPixelRatio()},uWarm:{value:new T.Color(0xffe2a8)}};
+  const flies=new T.Points(fGeo,new T.ShaderMaterial({uniforms:fU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    vertexShader:"attribute vec3 col;attribute float ph;uniform float uT,uX,uMix,uPR;uniform vec3 uWarm;varying vec3 vC;varying float vA;void main(){vec3 p=position;p.x=mod(p.x-uX+60.,120.)-60.;p.y+=sin(uT*.7+ph)*.7;p.z+=cos(uT*.5+ph*1.3)*.6;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float s=mix(1.,2.4,uMix);gl_PointSize=s*(1.+.6*sin(uT*3.+ph*5.))*uPR*(38./-mv.z);vC=mix(uWarm,col,uMix);vA=.45+.55*sin(uT*2.+ph*7.);}",
+    fragmentShader:"uniform float uOp;varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vC,a*a*uOp*vA);}"}));
+  flies.frustumCulled=false; scene.add(flies);
+  // rain
+  const RN=innerWidth<700?900:1800, rPos=new Float32Array(RN*6);
+  for(let i=0;i<RN;i++){ const x=(Math.random()-.5)*70, y=Math.random()*26, z=-22+Math.random()*34; rPos.set([x,y,z,x+.18,y+.9,z],i*6); }
+  const rGeo=new T.BufferGeometry(); rGeo.setAttribute("position",new T.BufferAttribute(rPos,3));
+  const rainM=new T.LineBasicMaterial({color:0xc8d6ea,transparent:true,opacity:0,depthWrite:false}); const rain=new T.LineSegments(rGeo,rainM); rain.frustumCulled=false; scene.add(rain);
   const V=makeVan(null); V.group.position.set(0,0,-1.8);
   const pm=new T.PMREMGenerator(R), envCv=document.createElement("canvas"); envCv.width=512; envCv.height=256;
   const envCanvasTex=new T.CanvasTexture(envCv); envCanvasTex.mapping=T.EquirectangularReflectionMapping; envCanvasTex.encoding=T.sRGBEncoding;
@@ -1261,13 +1443,17 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   let envTex=null; function bakeEnv(){ const x=envCv.getContext("2d"), w=512, h=256;
     const gr=x.createLinearGradient(0,0,0,h*.5); gr.addColorStop(0,hex(skyU.top.value)); gr.addColorStop(.7,hex(skyU.mid.value)); gr.addColorStop(1,hex(skyU.hor.value));
     x.fillStyle=gr; x.fillRect(0,0,w,h*.5); x.fillStyle=hex(scene.fog.color.clone().multiplyScalar(.35)); x.fillRect(0,h*.5,w,h*.5);
-    const sx=w*.25, sy=h*.44, sr=x.createRadialGradient(sx,sy,0,sx,sy,90); sr.addColorStop(0,"rgba(255,240,200,"+(1-nightK*.85)+")"); sr.addColorStop(1,"rgba(255,180,90,0)"); x.fillStyle=sr; x.fillRect(0,0,w,h);
+    const sx=w*.25, sy=h*.44, sr=x.createRadialGradient(sx,sy,0,sx,sy,90); sr.addColorStop(0,"rgba(255,240,200,"+Math.max(.15,1-S.stars*.85)+")"); sr.addColorStop(1,"rgba(255,180,90,0)"); x.fillStyle=sr; x.fillRect(0,0,w,h);
     envCanvasTex.needsUpdate=true; const t=pm.fromEquirectangular(envCanvasTex).texture; V.mats.forEach(m=>{ m.envMap=t; m.needsUpdate=true; }); if(envTex) envTex.dispose(); envTex=t; }
   scene.add(V.group); V.group.add(blobShadow());
   V.group.traverse(o=>{ if(o.isMesh) o.receiveShadow=false; });
   const beams=[-1,1].map(sz=>{ const s=new T.SpotLight(0xfff0c8,0,45,.4,.6,1.2); s.position.set(3.1,1.05,sz*.66); s.target.position.set(20,0,sz*.66); V.group.add(s); V.group.add(s.target); return s; });
   const cone=new T.Mesh(new T.ConeGeometry(2.2,16,24,1,true),new T.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));
   cone.rotation.z=Math.PI/2; cone.position.set(11,.9,0); V.group.add(cone);
+  const ugTex=canvasTex(256,128,(x,w,h)=>{ const r=x.createRadialGradient(w/2,h/2,4,w/2,h/2,w/2); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(1,"rgba(255,255,255,0)"); x.fillStyle=r; x.fillRect(0,0,w,h); });
+  const ugM=new T.MeshBasicMaterial({map:ugTex,color:0x00e5ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
+  const ug=new T.Mesh(new T.PlaneGeometry(9,3.6),ugM); ug.rotation.x=-Math.PI/2; ug.position.y=.03; V.group.add(ug);
+  const ugL=new T.PointLight(0x00e5ff,0,7,2); ugL.position.set(0,.35,0); V.group.add(ugL);
 
   // post-processing
   let composer=null, bloom=null;
@@ -1295,35 +1481,51 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   function progress(){ const r=story.getBoundingClientRect(), hh=hdr.offsetHeight, total=story.offsetHeight-stick.offsetHeight; return Math.min(1,Math.max(0,(hh-r.top)/Math.max(1,total))); }
   function setChap(p){ const c=Math.min(3,Math.floor(p*4+.15)); if(c===cur) return; cur=c;
     chaps.forEach((el,i)=>{ el.classList.toggle("off",i!==c); el.setAttribute("aria-hidden",i!==c); }); dots.forEach((d,i)=>d.classList.toggle("on",i===c));
-    if(!manual) setNight(c===3); }
+    if(!manual) setWorld(c===3?"night":"golden"); }
   dots.forEach(d=>d.onclick=()=>{ const i=+d.dataset.go, total=story.offsetHeight-stick.offsetHeight; scrollTo({top:story.getBoundingClientRect().top+scrollY-hdr.offsetHeight+total*(i/3)+(i?2:0),behavior:RM?"auto":"smooth"}); });
 
-  let nightK=0, nightT=0;
-  function setNight(n){ if(n===isNight) return; isNight=n; nightT=n?1:0; $("night").setAttribute("aria-pressed",n); $("night").textContent=n?"☀ Golden hour":"☾ Night drive"; if(!running){ nightK=nightT; apply(nightK); bakeEnv(); frame(0);} }
-  const c1=new T.Color(),c2=new T.Color(), lc=(a,b,k)=>c1.setHex(a).lerp(c2.setHex(b),k), L=(a,b,k)=>a+(b-a)*k;
-  function apply(k){ const a=DUSK,b=NIGHT,e=ease(k);
-    skyU.top.value.copy(lc(a.top,b.top,e)); skyU.mid.value.copy(lc(a.mid,b.mid,e)); skyU.hor.value.copy(lc(a.hor,b.hor,e)); scene.fog.color.copy(lc(a.fog,b.fog,e));
-    hemi.intensity=L(a.hemi,b.hemi,e); key.intensity=L(a.sun,b.sun,e); fill.intensity=L(a.fill,b.fill,e); V.head.emissiveIntensity=L(a.head,b.head,e); lampM.emissiveIntensity=L(a.lamp,b.lamp,e); lantM.emissiveIntensity=L(a.lamp,b.lamp,e)*.8;
-    winM.emissiveIntensity=e*1.4; V.tail.emissiveIntensity=.35+e*1.6; beams.forEach(s=>s.intensity=e*3.2); cone.material.opacity=e*.09; beamM.opacity=e*.12; starM.opacity=e*.9;
-    sun.material.color.copy(lc(a.sunCol,b.sunCol,e)); sun.scale.setScalar(L(80,26,e)); sun.position.y=L(16,70,e); if(bloom) bloom.strength=L(a.bloom,b.bloom,e); seaM.color.copy(lc(0x2a72a8,0x0d2440,e)); cloudM.color.copy(lc(0xffc9a0,0x1c2546,e)); cloudM.opacity=L(.75,.5,e);  }
+  const flashEl=$("flash");
+  function setWorld(w){ if(!WORLDS[w]||w===world) return; world=w; wTarget=WORLDS[w]; wMoving=true; stick.dataset.world=w;
+    document.querySelectorAll(".wchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.world===w)); if(!running){ snapWorld(); apply(); bakeEnv(); frame(0); } }
+  function snapWorld(){ for(const k in wTarget){ if(CK.includes(k)) S[k].setHex(wTarget[k]); else S[k]=wTarget[k]; } wMoving=false; }
+  let bakeT=0;
+  function stepWorld(dt){ if(!wMoving) return; const k=Math.min(1,dt*1.5); let far=0;
+    for(const key in wTarget){ if(CK.includes(key)){ c2.setHex(wTarget[key]); S[key].lerp(c2,k); far=Math.max(far,Math.abs(S[key].r-c2.r)+Math.abs(S[key].g-c2.g)+Math.abs(S[key].b-c2.b)); }
+      else { S[key]+=(wTarget[key]-S[key])*k; far=Math.max(far,Math.abs(wTarget[key]-S[key])/(Math.abs(wTarget[key])+1)); } }
+    apply(); bakeT+=dt; if(bakeT>.45){ bakeT=0; bakeEnv(); } if(far<.004){ snapWorld(); apply(); bakeEnv(); } }
+  const c1=new T.Color(),c2=new T.Color();
+  function apply(){ const hb=Math.min(1,Math.max(0,(S.head-.6)/4.4));
+    skyU.top.value.copy(S.top).lerp(c1.setHex(0xdfe8ff),flash*.6); skyU.mid.value.copy(S.mid).lerp(c1,flash*.5); skyU.hor.value.copy(S.hor); scene.fog.color.copy(S.fog); scene.fog.near=S.fogN; scene.fog.far=S.fogF;
+    hemi.intensity=S.hemi+flash*2.5; key.intensity=S.sun; key.color.copy(S.sunL); fill.intensity=S.fill; V.head.emissiveIntensity=S.head; lampM.emissiveIntensity=S.lamp; lantM.emissiveIntensity=S.lamp*.8;
+    winM.emissiveIntensity=S.win; V.tail.emissiveIntensity=.35+hb*1.6; beams.forEach(b=>b.intensity=hb*3.2); cone.material.opacity=hb*.09; beamM.opacity=S.beam*.12; starM.opacity=S.stars*.9;
+    sun.material.color.copy(S.sunCol); sun.scale.setScalar(Math.max(.01,S.sunS)); sun.position.y=S.sunY; if(bloom) bloom.strength=S.bloom;
+    seaM.color.copy(S.sea); seaM.emissive.copy(S.leafE).multiplyScalar(S.bio*.22); cloudM.color.copy(S.cloud); cloudM.opacity=S.cloudOp;
+    leafM.color.copy(S.leaf); leafM.emissive.copy(S.leafE); leafM.emissiveIntensity=S.bio*.85; roadMat.roughness=.82-S.wet*.6; roadMat.metalness=S.wet*.35;
+    neonM.forEach(m=>m.opacity=S.neon*.85); ugM.opacity=S.neon*.55; ugL.intensity=S.neon*4; fU.uOp.value=S.flies; fU.uMix.value=S.bio; rainM.opacity=S.rain*.42;
+    const bs=Math.max(.001,S.bio); bios.forEach(P=>P.scale.setScalar(bs)); R.toneMappingExposure=1.05+flash*.6; }
   const tStart=performance.now(); let running=!RM, visible=true, last=performance.now(), time=0, speed=RM?0:17, introX=RM?0:-36, introK=RM?1:0, kmh=0;
-  const pauseBtn=$("pause"), nightBtn=$("night");
+  const pauseBtn=$("pause");
   pauseBtn.onclick=()=>{ running=!running; pauseBtn.setAttribute("aria-pressed",!running); pauseBtn.textContent=running?"Pause":"Play"; if(running){ speed=17; last=performance.now(); loop(); } else frame(0); };
   if(RM){ pauseBtn.setAttribute("aria-pressed","true"); pauseBtn.textContent="Play"; }
-  nightBtn.onclick=()=>{ manual=true; setNight(!isNight); };
+  document.querySelectorAll(".wchip").forEach(b=>b.onclick=()=>{ manual=true; setWorld(b.dataset.world); });
+  document.querySelectorAll(".cchip").forEach(b=>b.onclick=()=>{ camMode=b.dataset.cam; document.querySelectorAll(".cchip").forEach(x=>x.setAttribute("aria-pressed",x===b)); V.group.visible=camMode!=="driver"; if(!running) frame(0); });
   new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible&&running){ last=performance.now(); loop(); } }).observe(stick);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&running){ last=performance.now(); loop(); } });
   const kmhEl=$("kmh");
 
   function frame(dt){
     time+=dt;
-    if(nightK!==nightT){ nightK=nightT>nightK?Math.min(nightT,nightK+dt*.9):Math.max(nightT,nightK-dt*.9); apply(nightK); if(nightK===nightT) bakeEnv(); }
+    stepWorld(Math.min(.25,rdt||dt));
+    if(S.rain>.7&&running&&Math.random()<dt*.16) flash=1;
+    if(flash>0){ flash=Math.max(0,flash-dt*2.6); apply(); flashEl.style.opacity=flash*.35; }
     if(!RM){ const el=(performance.now()-tStart)/1000; introK=Math.min(1,el/2.4); introX=-36*Math.pow(1-Math.min(1,el/2.6),3); }
     V.group.position.x=introX;
     const sp=running?speed:0, d=sp*dt;
     kmh+=((running?62:0)-kmh)*Math.min(1,dt*2); kmhEl.textContent=Math.round(kmh);
     for(const o of movers){ o.position.x-=d*o.userData.par; if(o.position.x<-140) o.position.x+=280; }
-    roadTex.offset.x+=d/14; clouds.forEach(c=>{ c.position.x-=dt*(1.2+d*.02); if(c.position.x<-300) c.position.x=300; });
+    roadTex.offset.x+=d/14; fU.uT.value=time; fU.uX.value+=d;
+    if(S.rain>.01){ const a=rGeo.attributes.position.array; for(let i=0;i<a.length;i+=6){ a[i+1]-=dt*34; a[i+4]-=dt*34; a[i]-=d*.6; a[i+3]-=d*.6; if(a[i+1]<0){ const x=(Math.random()-.5)*70; a[i]=x; a[i+3]=x+.18; a[i+1]=26; a[i+4]=26.9; } if(a[i]<-35){ a[i]+=70; a[i+3]+=70; } } rGeo.attributes.position.needsUpdate=true; }
+    if(S.bio>.01) bios.forEach(P=>{ P.rotation.y=Math.sin(time*.8+P.userData.ph)*.2; }); clouds.forEach(c=>{ c.position.x-=dt*(1.2+d*.02); if(c.position.x<-300) c.position.x=300; });
     LH.position.x-=d*.1; if(LH.position.x<-100) LH.position.x=120; beamPivot.rotation.y=time*.9;
     boats.forEach((b,i)=>{ b.position.x-=d*.04; if(b.position.x<-140) b.position.x=140; b.position.y=.1+Math.sin(time*1.3+i)*.12; b.rotation.z=Math.sin(time+i)*.05; });
     gulls.forEach(G=>{ const u=G.userData; G.position.x+=dt*(u.sp-sp*.05); if(G.position.x>80) G.position.x=-60; if(G.position.x<-70) G.position.x=70; const f=Math.sin(time*u.sp*2+u.ph)*.6; u.lw.rotation.y=f; u.rw.rotation.y=-f; });
@@ -1333,9 +1535,12 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
     for(let i=0;i<seaPos.count;i++){ const x=seaBase[i*3], y=seaBase[i*3+1]; seaPos.array[i*3+2]=Math.sin(x*.08+time*1.3)*.35+Math.cos(y*.11+time*.9)*.3; }
     seaPos.needsUpdate=true; seaGeo.computeVertexNormals();
     const p=progress(); setChap(p); shot(p);
-    tp.x+=mx*1.1; tp.y-=my*.5;
+    const vx=V.group.position.x;
+    if(camMode==="drone"){ const a=time*.16; tp.set(vx+Math.cos(a)*17,7.5+Math.sin(time*.23)*2,-1.8+Math.sin(a)*17); tl.set(vx,1.2,-1.8); }
+    else if(camMode==="driver"){ tp.set(vx+1.75,1.95,-1.35); tl.set(vx+40,1.0-my*6,-1.35-mx*24); }
+    else { tp.x+=mx*1.1; tp.y-=my*.5; }
     cp.lerpVectors(INTRO.p,tp,ease(introK)); cl.lerpVectors(INTRO.l,tl,ease(introK)); cl.x+=introX*.3;
-    cam.position.lerp(cp,dt?Math.min(1,rdt*3.5):1); cam.lookAt(cl);
+    cam.position.lerp(cp,dt?Math.min(1,rdt*(camMode==="driver"?8:3.5)):1); if(camMode==="driver") cam.position.y=1.95+Math.sin(time*11)*.008; cam.lookAt(cl);
     key.target.position.copy(V.group.position); key.position.set(V.group.position.x-14,16,40);
     if(bokeh) bokeh.uniforms.focus.value=cam.position.distanceTo(V.group.position)*.98;
     if(vig) vig.uniforms.t.value=time;
@@ -1343,7 +1548,7 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   }
   let raf=0;
   let rdt=0; function loop(){ cancelAnimationFrame(raf); if(!running||!visible||document.hidden) return; const now=performance.now(), dt=Math.min(.05,(now-last)/1000); rdt=Math.min(.25,(now-last)/1000); last=now; frame(dt); raf=requestAnimationFrame(loop); }
-  apply(0); bakeEnv(); shot(0); cam.position.copy(RM?tp:INTRO.p); frame(0); stick.classList.add("live");
+  stick.dataset.world="golden"; apply(); bakeEnv(); shot(0); cam.position.copy(RM?tp:INTRO.p); frame(0); stick.classList.add("live");
   if(running) loop();
   addEventListener("scroll",()=>{ if(!running&&visible) frame(0); },{passive:true});
 })();
@@ -1357,21 +1562,29 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   scene.add(new T.HemisphereLight(0xe8eeff,0x404858,.8));
   const key=new T.DirectionalLight(0xffffff,1.5); key.position.set(6,10,6); key.castShadow=true; key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); key.shadow.radius=4; scene.add(key);
   const rim=new T.DirectionalLight(0xffd27a,.9); rim.position.set(-8,4,-6); scene.add(rim);
-  const disc=new T.Mesh(new T.CylinderGeometry(4.3,4.4,.16,64),new T.MeshStandardMaterial({color:0x0d1d4a,roughness:.3,metalness:.4,envMap:env,envMapIntensity:.5})); disc.position.y=-.08; disc.receiveShadow=true; scene.add(disc);
+  const hemiS=scene.children[0]; const disc=new T.Mesh(new T.CylinderGeometry(4.3,4.4,.16,64),new T.MeshStandardMaterial({color:0x0d1d4a,roughness:.3,metalness:.4,envMap:env,envMapIntensity:.5})); disc.position.y=-.08; disc.receiveShadow=true; scene.add(disc);
   const ringM=new T.MeshStandardMaterial({color:0xf5b800,emissive:0xf5b800,emissiveIntensity:.6}); const ring=new T.Mesh(new T.TorusGeometry(4.36,.035,8,96),ringM); ring.rotation.x=Math.PI/2; ring.position.y=.01; scene.add(ring);
   const V=makeVan(env); V.group.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); scene.add(V.group);
   const hl=[-1,1].map(sz=>{ const s=new T.SpotLight(0xfff0c8,0,14,.45,.5,1.4); s.position.set(3.1,1.05,sz*.66); s.target.position.set(9,0,sz*.66); V.group.add(s,s.target); return s; });
   const hots=[...stage.querySelectorAll(".hot")];
   const HS=[[v(3.2,1.05,.7),v(1,0,0)],[v(.95,1.55,-1.05),v(0,0,-1)],[v(-3.15,1.9,0),v(-1,0,0)],[v(2.65,1.35,0),v(.7,.7,0).normalize()]];
   function v(x,y,z){ return new T.Vector3(x,y,z); }
+  const VIEWS={three:[-.6,3.4,1],front:[-Math.PI/2,2.2,.9],side:[0,2.4,1],door:[Math.PI,2.4,1],rear:[Math.PI/2,2.6,.95],top:[-.6,13,.42]};
+  const SCENES={studio:{disc:0x0d1d4a,ring:0xf5b800,key:0xffffff,rim:0xffd27a,hemi:.8},sunset:{disc:0x3a1440,ring:0xff8a3d,key:0xffc49a,rim:0xff5ea8,hemi:.7},neon:{disc:0x0a0420,ring:0x00e5ff,key:0xb9a8ff,rim:0xff3df2,hemi:.45}};
+  let rotT=null, camY=3.4, camYT=3.4, camDk=1, camDkT=1, baseD=11.2;
+  document.querySelectorAll("[data-paint]").forEach(b=>b.onclick=()=>{ V.mats[0].color.setHex(parseInt(b.dataset.paint,16)); document.querySelectorAll("[data-paint]").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("paintname").textContent=b.dataset.name; render(); });
+  document.querySelectorAll("[data-scene]").forEach(b=>b.onclick=()=>{ const c=SCENES[b.dataset.scene]; disc.material.color.setHex(c.disc); ringM.color.setHex(c.ring); ringM.emissive.setHex(c.ring); key.color.setHex(c.key); rim.color.setHex(c.rim); rim.intensity=b.dataset.scene==="studio"?.9:1.6; hemiS.intensity=c.hemi;
+    stage.classList.remove("scene-sunset","scene-neon"); if(b.dataset.scene!=="studio") stage.classList.add("scene-"+b.dataset.scene); document.querySelectorAll("[data-scene]").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); });
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ const [r,y,dk]=VIEWS[b.dataset.view]; auto=false; spin.setAttribute("aria-pressed","false"); vel=0;
+    const full=Math.PI*2; rotT=r+Math.round((rot-r)/full)*full; camYT=y; camDkT=dk; document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b)); kick(); });
   let rot=-.6, vel=0, auto=!RM, drag=false, px=0, visible=false, last=0, raf=0, doorT=0, doorTarget=0, lightsOn=false;
   const spin=$("spin"); if(RM) spin.setAttribute("aria-pressed","false");
   spin.onclick=()=>{ auto=!auto; spin.setAttribute("aria-pressed",auto); kick(); };
   $("door").onclick=e=>{ doorTarget=doorTarget?0:1; e.currentTarget.setAttribute("aria-pressed",!!doorTarget); e.currentTarget.textContent=doorTarget?"Close door":"Open door"; if(doorTarget){ rot=Math.round((rot-Math.PI)/(Math.PI*2))*Math.PI*2+Math.PI+.35; vel=0; } kick(); };
   $("lights").onclick=e=>{ lightsOn=!lightsOn; e.currentTarget.setAttribute("aria-pressed",lightsOn); V.head.emissiveIntensity=lightsOn?4:.6; V.tail.emissiveIntensity=lightsOn?2:.35; hl.forEach(s=>s.intensity=lightsOn?3:0); render(); };
-  function size(){ const w=stage.clientWidth,h=stage.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.position.set(0,3.4,w<520?13.5:11.2); cam.lookAt(0,1.1,0); cam.updateProjectionMatrix(); }
+  function size(){ const w=stage.clientWidth,h=stage.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; baseD=w<520?13.5:11.2; cam.updateProjectionMatrix(); }
   size(); addEventListener("resize",()=>{ size(); render(); });
-  stage.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; drag=true; px=e.clientX; vel=0; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; rotT=null; drag=true; px=e.clientX; vel=0; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-px; px=e.clientX; rot+=dx*.01; vel=dx*.01; kick(); });
   const up=()=>{ drag=false; }; stage.addEventListener("pointerup",up); stage.addEventListener("pointercancel",up);
   stage.tabIndex=0; stage.setAttribute("role","img");
@@ -1379,16 +1592,17 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
   const p=new T.Vector3(), n=new T.Vector3(), toCam=new T.Vector3(), Y=new T.Vector3(0,1,0);
   function render(){
     const k=ease(doorT); V.door.position.z=V.door.userData.z0-Math.min(1,k*3)*.14; V.door.position.x=.96-Math.max(0,(k-.3)/.7)*.95;
-    V.group.rotation.y=rot; V.group.updateMatrixWorld(); R.render(scene,cam);
+    cam.position.set(0,camY,baseD*camDk); cam.lookAt(0,camY>8?.6:1.1,0); V.group.rotation.y=rot; V.group.updateMatrixWorld(); R.render(scene,cam);
     const w=stage.clientWidth,h=stage.clientHeight;
     HS.forEach(([pp,nn],i)=>{ p.copy(pp).applyMatrix4(V.group.matrixWorld); n.copy(nn).applyAxisAngle(Y,rot); toCam.copy(cam.position).sub(p).normalize();
       const f=n.dot(toCam); p.project(cam); const el=hots[i]; el.style.left=((p.x+1)/2*w)+"px"; el.style.top=((1-p.y)/2*h)+"px"; el.style.opacity=f>.25?1:0; });
   }
   function loop(){ cancelAnimationFrame(raf); const now=performance.now(), dt=Math.min(.05,(now-last)/1000); last=now;
-    if(!drag){ if(auto&&!doorTarget) rot+=dt*.35; else { rot+=vel; vel*=.92; } }
+    if(!drag){ if(rotT!==null){ rot+=(rotT-rot)*Math.min(1,dt*4.5); if(Math.abs(rotT-rot)<.002){ rot=rotT; rotT=null; } } else if(auto&&!doorTarget) rot+=dt*.35; else { rot+=vel; vel*=.92; } }
+    camY+=(camYT-camY)*Math.min(1,dt*4); camDk+=(camDkT-camDk)*Math.min(1,dt*4); const camMov=Math.abs(camYT-camY)>.005||Math.abs(camDkT-camDk)>.002;
     if(doorT!==doorTarget) doorT=doorTarget?Math.min(1,doorT+dt*.9):Math.max(0,doorT-dt*.9);
     ringM.emissiveIntensity=.5+Math.sin(now/600)*.2;
-    render(); if(visible&&(auto||drag||Math.abs(vel)>.0005||doorT!==doorTarget)) raf=requestAnimationFrame(loop); }
+    render(); if(visible&&(auto||drag||Math.abs(vel)>.0005||doorT!==doorTarget||rotT!==null||camMov)) raf=requestAnimationFrame(loop); }
   function kick(){ if(visible){ last=performance.now(); loop(); } else render(); }
   new IntersectionObserver(es=>{ visible=es[0].isIntersecting; kick(); }).observe(stage);
   render(); stage.classList.add("live");
