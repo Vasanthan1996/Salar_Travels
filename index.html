@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1F52">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Salaar Tours & Travels", "url": "https://salar-murex.vercel.app/", "image": "https://salar-murex.vercel.app/images/urbania-hero.jpg", "logo": "https://salar-murex.vercel.app/images/urbania-hero.jpg", "telephone": "+91-9585740154", "email": "salaar.toursandtravels@gmail.com", "priceRange": "₹₹", "address": {"@type": "PostalAddress", "addressLocality": "Puducherry", "addressRegion": "Puducherry", "postalCode": "605001", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 11.9416, "longitude": 79.8083}, "areaServed": ["Puducherry", "Auroville", "Cuddalore", "Villupuram", "Chennai", "Tamil Nadu", "Kerala", "Karnataka"], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "contactPoint": [{"@type": "ContactPoint", "telephone": "+91-9585740154", "contactType": "reservations", "availableLanguage": ["Tamil", "English"]}, {"@type": "ContactPoint", "telephone": "+91-9790356335", "contactType": "reservations"}], "makesOffer": [{"@type": "Offer", "name": "Outstation per km (below 300 km)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "38", "priceCurrency": "INR", "unitText": "km"}}, {"@type": "Offer", "name": "Outstation daily package", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6500", "priceCurrency": "INR", "unitText": "day"}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the tempo traveller rent in Pondicherry?", "acceptedAnswer": {"@type": "Answer", "text": "The Force Urbania 16+1 costs ₹38 per km for single-day trips below 300 km, or ₹6,500 per day plus ₹18 per km (minimum 300 km a day) for longer trips. Toll, parking and permits are extra."}}, {"@type": "Question", "name": "How many people can travel in the Urbania?", "acceptedAnswer": {"@type": "Answer", "text": "16 passengers plus the driver, with luggage space."}}, {"@type": "Question", "name": "Do you do Chennai airport pickup and drop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Chennai airport transfers from Pondicherry at any hour."}}, {"@type": "Question", "name": "Are toll and parking included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Toll, parking, entry fees and permits are charged at actual cost."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date on the website and book on WhatsApp, or call 9585740154 or 9790356335."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the tempo traveller rent in Pondicherry?", "acceptedAnswer": {"@type": "Answer", "text": "The Force Urbania 16+1 costs ₹38 per km for single-day trips below 300 km, or ₹6,500 per day plus ₹18 per km (minimum 300 km a day) for longer trips. Toll, parking and permits are extra."}}, {"@type": "Question", "name": "How many people can travel in the Urbania?", "acceptedAnswer": {"@type": "Answer", "text": "16 passengers plus the driver, with luggage space."}}, {"@type": "Question", "name": "Do you do Chennai airport pickup and drop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Chennai airport transfers from Pondicherry at any hour."}}, {"@type": "Question", "name": "Are toll and parking included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Toll, parking, entry fees and permits are charged at actual cost."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a date on the website and tap Confirm booking, or book on WhatsApp, or call 9585740154 or 9790356335."}}]}</script>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* ===== v5: colour world, glow, dock, studio ===== */
 :root{--g1:#0E7490;--g2:#6D28D9;--g3:#BE185D;--g4:#B45309;--au-op:.22}
@@ -38,9 +38,6 @@
 @keyframes drift1{to{transform:translate(28vw,-30vh) scale(1.25)}}
 @keyframes drift2{to{transform:translate(-26vw,25vh) scale(.85)}}
 .tariff-bg{background:color-mix(in srgb,var(--surface) 70%,transparent)}
-.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,color-mix(in srgb,var(--g2) 18%,transparent),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
-.cursor-glow.on{opacity:1}
 
 /* colour accents */
 .sec-head .eyebrow,.opt-card .opt{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
@@ -58,8 +55,7 @@
 .panel::before,.tcard::before,.dcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
   background:conic-gradient(from var(--ang),var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
-.panel:hover::before,.tcard:hover::before,.dcard:hover::before,.dcard.sel::before{opacity:1}
-@media (prefers-reduced-motion:no-preference){.panel::before,.tcard::before,.dcard::before{animation:spinang 5s linear infinite}}
+.dcard.sel::before{opacity:1}
 @keyframes spinang{to{--ang:360deg}}
 .btn-gold{background:linear-gradient(100deg,#FFD21F,#FFB020 45%,#FF8A3D);position:relative;overflow:hidden}
 .btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%)}
@@ -271,6 +267,24 @@ td button{font:600 .88rem var(--body);background:none;border:0;color:var(--link)
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
 .preview{background:var(--surface-2);border-radius:10px;padding:.9rem 1rem;font-size:.88rem;white-space:pre-wrap;color:var(--ink);margin-block:.25rem 1rem;max-height:220px;overflow:auto}
 .formact{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn-navy{background:var(--navy);color:var(--on-navy)}
+.btn-navy:hover{background:var(--navy-deep)}
+.btn-book{flex:1 1 100%;padding-block:1.05rem;font-size:1.05rem}
+.btn[aria-busy="true"]{opacity:.7;cursor:wait}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.field input[aria-invalid="true"]{border-color:var(--busy);box-shadow:0 0 0 3px var(--busy-bg)}
+.status.err{color:var(--busy)}
+.wa-alt{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.wa-alt summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--link)}
+.wa-alt[open] summary{margin-bottom:.6rem}
+.booked-ok{text-align:center;padding:.5rem 0}
+.booked-ok svg{width:56px;height:56px;margin:0 auto .5rem;display:block}
+.booked-ok h3{margin:0 0 .25rem}
+.booked-ok .ref{font-size:1.05rem;margin:.25rem 0 .75rem}
+.booked-ok .ref b{letter-spacing:.08em;background:var(--surface-2);padding:.15rem .5rem;border-radius:6px}
+.booked-ok #b-summary{white-space:pre-line;background:var(--surface-2);border-radius:10px;padding:.75rem 1rem;text-align:left;font-size:.92rem}
+.booked-ok .formact{justify-content:center;margin-top:1rem}
+#bform.done > :not(#b-done){display:none}
 .status{font-size:.88rem;color:var(--muted);margin-top:.6rem;min-height:1.4em}
 @media (max-width:860px){.bookgrid{grid-template-columns:1fr}}
 
@@ -556,7 +570,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="cursor-glow" id="cglow" aria-hidden="true"></div>
 <header class="top" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Salaar Tours and Travels home"><b>SALAAR</b><span>TOURS &amp; TRAVELS</span></a>
@@ -811,11 +824,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <section class="tariff-bg" aria-labelledby="h-steps">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">How booking works</p><h2 id="h-steps">From WhatsApp to the open road</h2></div>
+    <div class="sec-head rv"><p class="eyebrow">How booking works</p><h2 id="h-steps">From booking to the open road</h2></div>
     <ol class="steps">
       <li><h3>Pick a date</h3><p>Choose an open date on the calendar below and enter your trip details.</p></li>
-      <li><h3>Send on WhatsApp</h3><p>Your booking message is ready. One tap sends it to us.</p></li>
-      <li><h3>Get confirmation</h3><p>We confirm the fare, pickup time and driver details on WhatsApp.</p></li>
+      <li><h3>Confirm your booking</h3><p>Tap Confirm booking on this page, or send the same details on WhatsApp.</p></li>
+      <li><h3>Get confirmation</h3><p>We call or WhatsApp you to confirm the fare, pickup time and driver details.</p></li>
       <li><h3>Enjoy the ride</h3><p>The van arrives clean and on time at your pickup point.</p></li>
     </ol>
   </div>
@@ -823,7 +836,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <section id="book" aria-labelledby="h-book">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Availability &amp; booking</p><h2 id="h-book">Pick a date and book on WhatsApp</h2><p>Green dates are open. Choose your travel date, fill in the trip details and send the booking straight to our WhatsApp. We confirm within minutes.</p></div>
+    <div class="sec-head"><p class="eyebrow">Availability &amp; booking</p><h2 id="h-book">Pick a date and book online</h2><p>Green dates are open. Choose your travel date, fill in the trip details and tap Confirm booking. No app needed. We call or WhatsApp you within minutes to confirm the fare and pickup.</p></div>
     <div class="bookgrid">
       <div class="panel">
         <div class="calhead">
@@ -836,11 +849,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       </div>
       <form class="panel" id="bform" novalidate>
         <div class="two">
-          <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" placeholder="e.g. Karthik R"></div>
-          <div class="field"><label for="b-phone">Mobile number</label><input id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+          <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" placeholder="e.g. Karthik R" required maxlength="80"></div>
+          <div class="field"><label for="b-phone">Mobile number</label><input id="b-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required maxlength="16"></div>
         </div>
         <div class="two">
-          <div class="field"><label for="b-date">Travel date</label><input id="b-date" type="date"></div>
+          <div class="field"><label for="b-date">Travel date</label><input id="b-date" type="date" required></div>
           <div class="field"><label for="b-time">Pickup time</label><input id="b-time" type="time" value="06:00"></div>
         </div>
         <div class="two">
@@ -853,13 +866,30 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         </div>
         <div class="field"><label for="b-days">Number of days</label><input id="b-days" type="number" min="1" value="1"></div>
         <div class="field"><label for="b-notes">Anything else? (optional)</label><textarea id="b-notes" rows="2" placeholder="Return time, stops, luggage, coupon code…"></textarea></div>
-        <p class="opt">Your WhatsApp message</p>
-        <div class="preview" id="b-preview"></div>
+        <input id="b-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <div class="formact">
-          <a class="btn btn-wa" id="b-send" href="https://wa.me/919585740154" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
-          <button type="button" class="btn btn-line" id="b-copy">Copy message</button>
+          <button type="submit" class="btn btn-navy btn-book" id="b-book">Confirm booking</button>
         </div>
-        <p class="status" id="b-status">Fill in your name, mobile and date. The message updates as you type.</p>
+        <p class="status" id="b-status" role="status" aria-live="polite">Fill in your name, mobile and date, then tap Confirm booking.</p>
+        <details class="wa-alt">
+          <summary>Prefer WhatsApp? Send the same details as a message</summary>
+          <div class="preview" id="b-preview"></div>
+          <div class="formact">
+            <a class="btn btn-wa" id="b-send" href="https://wa.me/919585740154" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
+            <button type="button" class="btn btn-line" id="b-copy">Copy message</button>
+          </div>
+        </details>
+        <div class="booked-ok" id="b-done" hidden tabindex="-1">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--ok-bg)"/><path d="M14 25l7 7 13-15" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Booking request received</h3>
+          <p class="ref">Reference <b class="num" id="b-ref">—</b></p>
+          <p id="b-summary"></p>
+          <p>We'll call or WhatsApp you on <b id="b-callback">your number</b> within 30 minutes to confirm the fare, pickup time and driver details. Need it sooner? Call <a href="tel:+919585740154">95857 40154</a>.</p>
+          <div class="formact">
+            <a class="btn btn-wa" id="b-done-wa" href="https://wa.me/919585740154" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Also send on WhatsApp</a>
+            <button type="button" class="btn btn-line" id="b-again">Book another trip</button>
+          </div>
+        </div>
       </form>
     </div>
   </div>
@@ -885,7 +915,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <details><summary>How many people can travel in the Urbania?</summary><p>16 passengers plus the driver, with luggage space at the back.</p></details>
       <details><summary>Do you do Chennai airport pickup and drop?</summary><p>Yes. We run Chennai airport transfers from Pondicherry at any hour. Send your flight time on WhatsApp and we schedule the pickup.</p></details>
       <details><summary>Are toll and parking included?</summary><p>No. Toll, FASTag, parking, entry fees and interstate permits are charged at actual cost. Driver night stay is charged as per requirement, and GST as per the agreed billing terms.</p></details>
-      <details><summary>How do I book?</summary><p>Pick an open date in the availability calendar, fill in the trip details and tap "Book on WhatsApp", or call 95857 40154 or 97903 56335.</p></details>
+      <details><summary>How do I book?</summary><p>Pick an open date in the availability calendar, fill in the trip details and tap "Confirm booking" right here on the website. You can also book on WhatsApp, or call 95857 40154 or 97903 56335.</p></details>
       <details><summary>Is there any discount?</summary><p>Yes. Use code SALAAR500 for ₹500 off outstation trips above 600 km.</p></details>
     </div>
   </div>
@@ -1030,43 +1060,111 @@ function updateBooking(){
   const t = bookingText(); $("b-preview").textContent = t; $("b-send").href = waLink(t);
   const missing = [["b-name","name"],["b-phone","mobile"],["b-date","date"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
   const busy = BOOKED_DATES.includes($("b-date").value);
-  $("b-status").textContent = busy ? "That date is already booked. Please pick a green date." :
-    missing.length ? `Add your ${missing.join(", ")} so we can confirm quickly.` : "Ready. Tap Book on WhatsApp to send.";
+  const st = $("b-status"); st.className = busy ? "status err" : "status";
+  st.textContent = busy ? "That date is already booked. Please pick a green date." :
+    missing.length ? `Add your ${missing.join(", ")} so we can confirm quickly.` : "Ready. Tap Confirm booking.";
+  ["b-name","b-phone","b-date"].forEach(id => { if ($(id).value.trim()) $(id).removeAttribute("aria-invalid"); });
 }
 $("bform").addEventListener("input", updateBooking);
 $("bform").addEventListener("submit", e=>e.preventDefault());
 
-/* Partner Ledger: live booked dates + save each WhatsApp booking as an enquiry */
+/* Partner Ledger: live booked dates, and bookings saved straight into the trip tracker */
 fetch(`${LEDGER.url}/api/public/availability?business=${encodeURIComponent(LEDGER.business)}`)
   .then(r => r.ok ? r.json() : { booked: [] })
   .then(j => { (j.booked||[]).forEach(d => { if (!BOOKED_DATES.includes(d)) BOOKED_DATES.push(d); });
-    if (selected && BOOKED_DATES.includes(selected)) selected = "";
+    if (selected && BOOKED_DATES.includes(selected)) { selected = ""; $("b-date").value = ""; }
     renderCal(); updateBooking(); })
   .catch(() => {});
 
 const TRIP_TYPE = { "Local sightseeing":"Local", "Pilgrimage tour":"Temple / pilgrimage" };
-let lastSaved = "";
-$("b-send").addEventListener("click", () => {
+let saved = { key: "", ref: "" };
+
+function bookingData(){
   const v = id => $(id).value.trim();
-  if (!v("b-name") || !v("b-phone") || !v("b-date") || BOOKED_DATES.includes(v("b-date"))) return;
   const days = Math.max(1, parseInt(v("b-days"),10) || 1);
   const end = new Date(v("b-date")+"T00:00"); end.setDate(end.getDate() + days - 1);
-  const data = {
+  return {
     business_id: LEDGER.business, name: v("b-name"), phone: v("b-phone"),
     pickup: v("b-from") || "Pondicherry", destination: v("b-to"),
-    date: v("b-date"), time: v("b-time"), return_date: iso(end),
+    date: v("b-date"), time: v("b-time"), return_date: v("b-date") ? iso(end) : "",
     passengers: parseInt(v("b-pax"),10) || 0, trip_type: TRIP_TYPE[v("b-type")] || v("b-type"),
-    message: v("b-notes"), website: ""
+    message: v("b-notes"), website: $("b-website").value
   };
-  const key = JSON.stringify(data);
-  if (key === lastSaved) return; // don't save the same booking twice
-  lastSaved = key;
-  // keepalive lets the request finish even while WhatsApp opens.
-  fetch(`${LEDGER.url}/api/public/enquiry`, { method:"POST", headers:{"Content-Type":"application/json"}, body:key, keepalive:true })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(j => { $("b-status").textContent = `Booking request received${j.reference ? " (ref " + j.reference + ")" : ""}. Send the WhatsApp message and we'll confirm within minutes.`; })
-    .catch(() => { lastSaved = ""; });
+}
+
+/* Returns what's missing or wrong, and marks those fields. */
+function checkBooking(){
+  const v = id => $(id).value.trim();
+  const digits = v("b-phone").replace(/\D/g, "");
+  const issues = [];
+  const mark = (id, bad) => $(id).setAttribute("aria-invalid", bad ? "true" : "false");
+  mark("b-name", !v("b-name")); if (!v("b-name")) issues.push(["b-name", "your name"]);
+  const phoneBad = digits.length < 10 || digits.length > 13;
+  mark("b-phone", phoneBad); if (phoneBad) issues.push(["b-phone", "a 10-digit mobile number"]);
+  const d = v("b-date"), dateBad = !d || d < iso(today) || BOOKED_DATES.includes(d);
+  mark("b-date", dateBad);
+  if (!d) issues.push(["b-date", "your travel date"]);
+  else if (d < iso(today)) issues.push(["b-date", "today or a future date"]);
+  else if (BOOKED_DATES.includes(d)) issues.push(["b-date", "an open (green) date. That day is already booked"]);
+  return issues;
+}
+
+function saveBooking(keepalive){
+  const data = bookingData(), key = JSON.stringify(data);
+  if (key === saved.key && saved.ref) return Promise.resolve(saved.ref); // already saved: no duplicate
+  return fetch(`${LEDGER.url}/api/public/enquiry`, { method:"POST", headers:{"Content-Type":"application/json"}, body:key, keepalive })
+    .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok) throw new Error(j.error || "We couldn't save your booking."); return j; }))
+    .then(j => { saved = { key, ref: j.reference || "" }; return saved.ref; });
+}
+
+function showDone(ref){
+  const v = id => $(id).value.trim();
+  const date = new Date(v("b-date")+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const days = Math.max(1, parseInt(v("b-days"),10) || 1);
+  $("b-ref").textContent = ref || "—";
+  $("b-summary").textContent = `${date}${v("b-time") ? ", pickup " + v("b-time") : ""}${days > 1 ? ", " + days + " days" : ""}
+${v("b-from") || "Pondicherry"} → ${v("b-to") || "destination to confirm"}
+${v("b-type")}, ${v("b-pax") || "?"} passengers`;
+  $("b-callback").textContent = v("b-phone");
+  $("b-done-wa").href = waLink(bookingText() + (ref ? `\nWebsite booking ref: ${ref}` : ""));
+  $("bform").classList.add("done"); $("b-done").hidden = false;
+  $("b-done").focus({ preventScroll: true });
+  // Bring the confirmation just below the sticky header once the form has collapsed.
+  requestAnimationFrame(() => {
+    const top = $("b-done").getBoundingClientRect().top + scrollY - (($("hdr")?.offsetHeight) || 0) - 16;
+    window.scrollTo({ top, behavior: "instant" });
+  });
+}
+
+$("bform").addEventListener("submit", e => {
+  e.preventDefault();
+  const issues = checkBooking(), st = $("b-status"), btn = $("b-book");
+  if (issues.length){
+    st.className = "status err";
+    st.textContent = "Please add " + issues.map(x => x[1]).join(", ") + ".";
+    $(issues[0][0]).focus(); return;
+  }
+  btn.setAttribute("aria-busy","true"); btn.disabled = true; btn.textContent = "Sending…";
+  st.className = "status"; st.textContent = "Sending your booking…";
+  saveBooking(false)
+    .then(showDone)
+    .catch(err => {
+      st.className = "status err";
+      st.textContent = `${err.message} Please send it on WhatsApp below or call 95857 40154.`;
+      document.querySelector(".wa-alt").open = true;
+    })
+    .finally(() => { btn.removeAttribute("aria-busy"); btn.disabled = false; btn.textContent = "Confirm booking"; });
 });
+
+// WhatsApp route: the booking is also saved quietly, so it's never missed.
+$("b-send").addEventListener("click", () => { if (!checkBooking().length) saveBooking(true).catch(() => {}); });
+
+$("b-again").onclick = () => {
+  $("bform").reset(); selected = "";
+  $("bform").classList.remove("done"); $("b-done").hidden = true;
+  ["b-name","b-phone","b-date"].forEach(id => $(id).removeAttribute("aria-invalid"));
+  renderCal(); updateBooking(); $("b-name").focus();
+};
 
 async function copyText(txt, btn, label){
   try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied"; }
@@ -1140,10 +1238,7 @@ document.querySelectorAll(".tcard .big, .coupon .big").forEach(el=>{
   $("seatuse").onclick=()=>{ const c=cnt(); if(c){ $("b-pax").value=c; $("b-pax").dispatchEvent(new Event("input",{bubbles:true})); } $("book").scrollIntoView({behavior:RM?"auto":"smooth"}); };
 })();
 
-/* cursor glow + button ripples */
-if(!RM && matchMedia("(pointer:fine)").matches){ const g=$("cglow"); let on=false;
-  addEventListener("pointermove",e=>{ g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; if(!on){ g.classList.add("on"); on=true; } },{passive:true});
-  document.addEventListener("pointerleave",()=>{ g.classList.remove("on"); on=false; }); }
+/* button ripples */
 document.addEventListener("pointerdown",e=>{ const b=e.target.closest(".btn"); if(!b||RM) return; const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height), s=document.createElement("span");
   s.className="ripple"; s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`; b.appendChild(s); setTimeout(()=>s.remove(),650); });
 
