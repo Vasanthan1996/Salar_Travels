@@ -930,8 +930,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <script>
 /* ===== Owner settings: edit these ===== */
 const WA = "919585740154";
-// Add dates the van is already booked, as "YYYY-MM-DD"
+// Dates the van is booked load automatically from Partner Ledger (confirmed trips).
+// You can still add extra blocked dates here by hand, as "YYYY-MM-DD".
 const BOOKED_DATES = [];
+// Partner Ledger: every "Book on WhatsApp" is also saved there as a new enquiry.
+const LEDGER = { url: "https://business-nine-mu.vercel.app", business: "BIZ-42a1493078" };
 const RATE = {perKm:38, dayCharge:6500, dayPerKm:18, dayMinKm:300, coupon:"SALAAR500", couponOff:500, couponMinKm:600};
 /* ====================================== */
 
@@ -1032,6 +1035,38 @@ function updateBooking(){
 }
 $("bform").addEventListener("input", updateBooking);
 $("bform").addEventListener("submit", e=>e.preventDefault());
+
+/* Partner Ledger: live booked dates + save each WhatsApp booking as an enquiry */
+fetch(`${LEDGER.url}/api/public/availability?business=${encodeURIComponent(LEDGER.business)}`)
+  .then(r => r.ok ? r.json() : { booked: [] })
+  .then(j => { (j.booked||[]).forEach(d => { if (!BOOKED_DATES.includes(d)) BOOKED_DATES.push(d); });
+    if (selected && BOOKED_DATES.includes(selected)) selected = "";
+    renderCal(); updateBooking(); })
+  .catch(() => {});
+
+const TRIP_TYPE = { "Local sightseeing":"Local", "Pilgrimage tour":"Temple / pilgrimage" };
+let lastSaved = "";
+$("b-send").addEventListener("click", () => {
+  const v = id => $(id).value.trim();
+  if (!v("b-name") || !v("b-phone") || !v("b-date") || BOOKED_DATES.includes(v("b-date"))) return;
+  const days = Math.max(1, parseInt(v("b-days"),10) || 1);
+  const end = new Date(v("b-date")+"T00:00"); end.setDate(end.getDate() + days - 1);
+  const data = {
+    business_id: LEDGER.business, name: v("b-name"), phone: v("b-phone"),
+    pickup: v("b-from") || "Pondicherry", destination: v("b-to"),
+    date: v("b-date"), time: v("b-time"), return_date: iso(end),
+    passengers: parseInt(v("b-pax"),10) || 0, trip_type: TRIP_TYPE[v("b-type")] || v("b-type"),
+    message: v("b-notes"), website: ""
+  };
+  const key = JSON.stringify(data);
+  if (key === lastSaved) return; // don't save the same booking twice
+  lastSaved = key;
+  // keepalive lets the request finish even while WhatsApp opens.
+  fetch(`${LEDGER.url}/api/public/enquiry`, { method:"POST", headers:{"Content-Type":"application/json"}, body:key, keepalive:true })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => { $("b-status").textContent = `Booking request received${j.reference ? " (ref " + j.reference + ")" : ""}. Send the WhatsApp message and we'll confirm within minutes.`; })
+    .catch(() => { lastSaved = ""; });
+});
 
 async function copyText(txt, btn, label){
   try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied"; }
