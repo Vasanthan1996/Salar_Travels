@@ -785,6 +785,66 @@ footer .fbrand img{width:30px;height:30px}
 @keyframes introWipe{to{clip-path:inset(0 0 0 0)}}
 @keyframes introTag{to{opacity:1}}
 @keyframes introOut{to{opacity:0;transform:scale(1.06);visibility:hidden}}
+
+/* ===== v10: virtual tour of the real Urbania, living interior photos ===== */
+.tourwrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.tour{position:relative;aspect-ratio:3/4;max-height:80vh;width:100%;margin-inline:auto;border-radius:24px;overflow:hidden;background:#05060B;box-shadow:0 34px 70px -34px rgba(0,0,0,.7);touch-action:pan-y;cursor:grab;isolation:isolate;outline:none}
+.tour:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.tour:active{cursor:grabbing}
+.tour canvas,.tour .tfallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tour .tfallback{object-fit:cover}
+.tour.live .tfallback{display:none}
+.tour:fullscreen{aspect-ratio:auto;max-height:none;width:100vw;height:100vh;border-radius:0}
+.tspots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tsp{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s;display:flex;align-items:center;gap:.5rem;translate:-22px -22px}
+.tsp.info{translate:-15px -15px}
+.tsp i{position:relative;display:block;border-radius:50%;flex:none}
+.tsp.go i{width:44px;height:44px;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.tsp.go i::before{content:"";position:absolute;inset:14px 13px 14px 16px;background:#0A0A0D;clip-path:polygon(0 0,100% 50%,0 100%)}
+.tsp.info i{width:30px;height:30px;background:#FFD21F;box-shadow:0 0 0 5px rgba(255,210,31,.3),0 4px 14px rgba(0,0,0,.5)}
+.tsp.info i::before{content:"i";position:absolute;inset:0;display:grid;place-items:center;font:800 15px/1 var(--body);color:#0A0A0D}
+.tsp i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);opacity:0}
+.tsp span{font:700 .85rem var(--body);color:#fff;background:rgba(5,6,11,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:.4rem .75rem;border-radius:999px;white-space:nowrap}
+.tsp.flip{flex-direction:row-reverse;translate:calc(-100% + 22px) -22px}
+.tsp:focus-visible i{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.tsp i::after{animation:tping 2s ease-out infinite}}
+@keyframes tping{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.7)}}
+.ttop{position:absolute;left:0;right:0;top:0;z-index:3;padding:1rem 1.1rem 2.5rem;background:linear-gradient(rgba(5,6,11,.75),transparent);color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;pointer-events:none}
+.tname{font-family:var(--display);font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.thint{font-size:.8rem;color:rgba(255,255,255,.75);white-space:nowrap}
+.tbtns{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:.4rem;max-width:calc(100% - 24px)}
+.tbtns button{font:700 .82rem var(--body);color:#fff;background:rgba(5,6,11,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.55rem .85rem;cursor:pointer}
+.tbtns button[aria-pressed="true"]{background:#fff;color:#0A0A0D}
+.ttip{position:absolute;left:50%;bottom:64px;z-index:3;transform:translate(-50%,10px);opacity:0;transition:opacity .3s,transform .3s;background:#fff;color:#0A0A0D;font-weight:700;font-size:.9rem;padding:.55rem 1rem;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.ttip.on{opacity:1;transform:translate(-50%,0)}
+.tside{display:grid;gap:1.1rem;min-width:0}
+.tscenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}
+.tsc{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;background:var(--surface);cursor:pointer;display:grid;text-align:left;color:var(--ink)}
+.tsc img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.tsc span{font-size:.75rem;font-weight:700;padding:.35rem .45rem;line-height:1.2}
+.tsc[aria-pressed="true"]{border-color:var(--g2);box-shadow:0 8px 20px -10px var(--g2)}
+.tlights{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.tlights .dlab{color:var(--muted);padding-left:0;min-width:3.6rem}
+.tlights .chip{background:var(--surface-2);color:var(--ink);border-color:var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;padding:.45rem .85rem}
+.tlights .chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));color:#fff;border-color:transparent}
+.tnote{font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){.tourwrap{grid-template-columns:1fr}.tour{max-height:74vh;max-width:560px}.tsc span{display:none}.thint{display:none}}
+
+/* living interior photos (lights change colour) */
+.shots figure .led{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media (prefers-reduced-motion:no-preference){
+  .shots figure .led{animation:ledcycle 9s linear infinite}
+  .shots figure:nth-child(2) .led{animation-delay:-3s}.shots figure:nth-child(3) .led{animation-delay:-6s}
+  .shots figure:first-child img:not(.led){animation:slowzoom 16s ease-in-out infinite alternate}
+  .shots figure:first-child .led{animation:ledcycle 9s linear infinite,slowzoom 16s ease-in-out infinite alternate}
+}
+@keyframes ledcycle{0%{filter:hue-rotate(0deg) saturate(1.2) brightness(1.05)}50%{filter:hue-rotate(180deg) saturate(1.5) brightness(1.2)}100%{filter:hue-rotate(360deg) saturate(1.2) brightness(1.05)}}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.shots.ex4{grid-template-columns:1fr 1.4fr 1fr 1.2fr}
+.shots.ex4 figure{height:380px}
+@media (max-width:860px){.shots.ex4{grid-template-columns:1fr 1fr}.shots.ex4 figure{height:300px}}
+
+@media (pointer:coarse){#tfull{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -808,7 +868,7 @@ footer .fbrand img{width:30px;height:30px}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Salaar Tours and Travels home"><span class="emb"><img src="images/salaar-logo-white.png" alt="" width="46" height="46"><i class="gl"></i></span><span class="bt"><img class="wm" src="images/salaar-wordmark.png" alt="Salaar" width="920" height="264"><span class="tt">TOURS &amp; TRAVELS</span></span></a>
     <nav aria-label="Main">
-      <a href="#fleet">Fleet</a><a href="#vehicle">3D van</a><a href="#coach">AC coach</a><a href="#trips">Trips</a><a href="#tariff">Tariff</a><a href="#book">Book</a><a href="#contact">Contact</a>
+      <a href="#fleet">Fleet</a><a href="#vehicle">Virtual tour</a><a href="#coach">AC coach</a><a href="#trips">Trips</a><a href="#tariff">Tariff</a><a href="#book">Book</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-wa" data-wa="Hi Salaar Tours & Travels, I'd like to book the Urbania." href="https://wa.me/919585740154" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
   </div>
@@ -916,7 +976,7 @@ footer .fbrand img{width:30px;height:30px}
           <p class="tag">Premium AC tempo traveller · PY 05 AA 7526</p>
           <ul class="chips"><li>Full AC</li><li>Starry-sky ceiling lights</li><li>Push-back seats</li><li>USB charging</li><li>Music system</li></ul>
           <div class="rate"><span>₹38 / km, or ₹6,500 / day + ₹18 / km</span><b class="num">₹38/km</b></div>
-          <div class="acts"><a class="btn btn-gold" href="#book" data-veh="urbania">Book the Urbania</a><a class="btn btn-line" href="#vehicle">See it in 3D</a></div>
+          <div class="acts"><a class="btn btn-gold" href="#book" data-veh="urbania">Book the Urbania</a><a class="btn btn-line" href="#vehicle">Virtual tour</a></div>
         </div>
       </article>
       <article class="vcard rv">
@@ -935,53 +995,24 @@ footer .fbrand img{width:30px;height:30px}
 
 <section id="vehicle" aria-labelledby="h-veh">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Force Urbania · 3D showroom</p><h2 id="h-veh">Walk around the van before you book</h2><p>Drag to turn the Force Urbania all the way round. Open the sliding door, switch on the lights, try a paint colour or change the scene.</p></div>
-    <div class="showroom">
-      <div class="rv">
-        <div class="stage" id="stage">
-          <img class="fallback" src="images/urbania-hero.jpg" alt="Salaar Force Urbania van" loading="lazy">
-          <canvas id="show" aria-label="Interactive 3D model of the Force Urbania. Drag to rotate."></canvas>
-          <div class="hot" data-h="0"><b></b><span>Headlamps + LED aux lights</span></div>
-          <div class="hot" data-h="1"><b></b><span>Wide sliding door</span></div>
-          <div class="hot" data-h="2"><b></b><span>Rear luggage space</span></div>
-          <div class="hot" data-h="3"><b></b><span>FM 2.6 CR diesel</span></div>
-          <div class="stagebar"><small>Drag to rotate</small>
-            <div class="grp">
-              <button type="button" class="chip" id="door" aria-pressed="false">Open door</button>
-              <button type="button" class="chip" id="lights" aria-pressed="false">Lights</button>
-              <button type="button" class="chip" id="spin" aria-pressed="true">Auto-rotate</button>
-            </div>
-          </div>
-        </div>
-        <div class="studio">
-          <div class="sgrp"><span class="dlab">Paint</span>
-            <div class="swatches" role="group" aria-label="Paint colour">
-              <button type="button" class="sw" data-paint="f4f5f7" data-name="Pearl white · our van's real colour" style="--c:#F4F5F7" aria-pressed="true" aria-label="Pearl white"></button>
-              <button type="button" class="sw" data-paint="1f5fbf" data-name="Ocean blue · preview only" style="--c:#1F5FBF" aria-pressed="false" aria-label="Ocean blue"></button>
-              <button type="button" class="sw" data-paint="ff7a1a" data-name="Sunset orange · preview only" style="--c:#FF7A1A" aria-pressed="false" aria-label="Sunset orange"></button>
-              <button type="button" class="sw" data-paint="0f9d6b" data-name="Emerald · preview only" style="--c:#0F9D6B" aria-pressed="false" aria-label="Emerald"></button>
-              <button type="button" class="sw" data-paint="c8102e" data-name="Ruby red · preview only" style="--c:#C8102E" aria-pressed="false" aria-label="Ruby red"></button>
-              <button type="button" class="sw" data-paint="7b2cbf" data-name="Royal violet · preview only" style="--c:#7B2CBF" aria-pressed="false" aria-label="Royal violet"></button>
-              <button type="button" class="sw" data-paint="1a1d2b" data-name="Midnight · preview only" style="--c:#1A1D2B" aria-pressed="false" aria-label="Midnight"></button>
-            </div>
-            <span class="paintname" id="paintname">Pearl white · our van's real colour</span>
-          </div>
-          <div class="sgrp" role="group" aria-label="Scene"><span class="dlab">Scene</span>
-            <button type="button" class="chip" data-scene="studio" aria-pressed="true">Studio</button>
-            <button type="button" class="chip" data-scene="sunset" aria-pressed="false">Sunset</button>
-            <button type="button" class="chip" data-scene="neon" aria-pressed="false">Neon</button>
-          </div>
-          <div class="sgrp" role="group" aria-label="View"><span class="dlab">View</span>
-            <button type="button" class="chip" data-view="three" aria-pressed="true">3/4</button>
-            <button type="button" class="chip" data-view="front" aria-pressed="false">Front</button>
-            <button type="button" class="chip" data-view="side" aria-pressed="false">Side</button>
-            <button type="button" class="chip" data-view="door" aria-pressed="false">Door side</button>
-            <button type="button" class="chip" data-view="rear" aria-pressed="false">Rear</button>
-            <button type="button" class="chip" data-view="top" aria-pressed="false">Top</button>
-          </div>
-        </div>
+    <div class="sec-head rv"><p class="eyebrow">Force Urbania · virtual tour</p><h2 id="h-veh">Step inside the real Urbania</h2><p>Real photos of our van. Drag to look around, tap the white arrows to walk through, tap the gold points for details, and switch the cabin lights.</p></div>
+    <div class="tourwrap">
+      <div class="tour" id="tour" aria-label="Virtual tour of the Salaar Urbania. Drag or use the arrow keys to look around.">
+        <img class="tfallback" src="images/urbania-interior-ceiling.jpg" alt="Inside the Salaar Urbania">
+        <canvas id="tourcv" aria-hidden="true"></canvas>
+        <div class="tspots" id="tspots"></div>
+        <div class="ttop"><span class="tname" id="tname">Aisle · starry-sky ceiling</span><span class="thint">Drag to look around</span></div>
+        <div class="ttip" id="ttip" role="status" aria-live="polite"></div>
+        <div class="tbtns"><button type="button" id="tmotion" aria-pressed="false" hidden>Tilt to look</button><button type="button" id="tauto" aria-pressed="false">Auto tour</button><button type="button" id="tfull">Full screen</button></div>
       </div>
-      <div class="rv">
+      <div class="tside rv">
+        <div class="tscenes" id="tscenes" role="group" aria-label="Places in the van"></div>
+        <div class="tlights" role="group" aria-label="Cabin lights"><span class="dlab">Lights</span>
+          <button type="button" class="chip" data-lmode="0" aria-pressed="false">Galaxy glow</button>
+          <button type="button" class="chip" data-lmode="1" aria-pressed="true">Colour cycle</button>
+          <button type="button" class="chip" data-lmode="2" aria-pressed="false">Party mode</button>
+        </div>
+        <p class="tnote">The cabin LEDs really change colour; the light effects here are animated on top of our photos to show it.</p>
         <dl class="specs" style="margin-top:0">
           <div><dt>Seating</dt><dd>16 passengers + driver</dd></div>
           <div><dt>Engine</dt><dd>FM 2.6 CR diesel</dd></div>
@@ -990,7 +1021,7 @@ footer .fbrand img{width:30px;height:30px}
           <div><dt>Base</dt><dd>Puducherry</dd></div>
           <div><dt>Service</dt><dd>24 hours, 7 days</dd></div>
         </dl>
-        <div class="seatmap">
+<div class="seatmap">
           <p class="opt">Seat layout · 16 + 1 (typical)</p>
           <div class="bus" id="bus" aria-label="Seat layout: driver and one front passenger, then five rows of three seats"></div>
           <div class="seatpick"><span>Tap seats to plan your group: <b id="seatcount">0</b> of 16 selected</span><button type="button" id="seatuse">Use in booking</button></div>
@@ -1009,11 +1040,12 @@ footer .fbrand img{width:30px;height:30px}
       <button type="button" role="tab" id="t-ex" aria-controls="p-ex" aria-selected="false">Exterior</button>
     </div>
     <div class="shots in3" id="p-in" role="tabpanel" aria-labelledby="t-in">
-      <figure><img src="images/urbania-interior-ceiling.jpg" alt="Urbania aisle under the lit starry-sky ceiling" loading="lazy" data-lb><figcaption>Starry-sky ceiling</figcaption></figure>
-      <figure><img src="images/urbania-interior-seats.jpg" alt="Urbania push-back seats with ambient lights and SALAAR sign" loading="lazy" data-lb><figcaption>Push-back seats</figcaption></figure>
-      <figure><img src="images/urbania-interior-welcome.jpg" alt="LED WELCOME step at the Urbania sliding door" loading="lazy" data-lb><figcaption>LED welcome step</figcaption></figure>
+      <figure><img src="images/urbania-interior-ceiling.jpg" alt="Urbania aisle under the lit starry-sky ceiling" loading="lazy" data-lb><img class="led" src="images/urbania-interior-ceiling.jpg" alt="" aria-hidden="true" loading="lazy" style="-webkit-mask-image:url(images/led-ceiling.png);mask-image:url(images/led-ceiling.png)"><figcaption>Starry-sky ceiling</figcaption></figure>
+      <figure><img src="images/urbania-interior-seats.jpg" alt="Urbania push-back seats with ambient lights and SALAAR sign" loading="lazy" data-lb><img class="led" src="images/urbania-interior-seats.jpg" alt="" aria-hidden="true" loading="lazy" style="-webkit-mask-image:url(images/led-seats.png);mask-image:url(images/led-seats.png)"><figcaption>Push-back seats</figcaption></figure>
+      <figure><img src="images/urbania-interior-welcome.jpg" alt="LED WELCOME step at the Urbania sliding door" loading="lazy" data-lb><img class="led" src="images/urbania-interior-welcome.jpg" alt="" aria-hidden="true" loading="lazy" style="-webkit-mask-image:url(images/led-welcome.png);mask-image:url(images/led-welcome.png)"><figcaption>LED welcome step</figcaption></figure>
     </div>
-    <div class="shots ex3" id="p-ex" role="tabpanel" aria-labelledby="t-ex" hidden>
+    <div class="shots ex4" id="p-ex" role="tabpanel" aria-labelledby="t-ex" hidden>
+      <figure><img src="images/tour-outside.jpg" alt="Urbania front at night with SALAAR sun strip and amber lights" loading="lazy" data-lb><figcaption>New look at night</figcaption></figure>
       <figure><img src="images/urbania-hero.jpg" alt="Salaar Urbania three-quarter view on the road" loading="lazy" data-lb><figcaption>Ready for the trip</figcaption></figure>
       <figure><img src="images/urbania-front.jpg" alt="Front of the Urbania with jasmine garland" loading="lazy" data-lb><figcaption>Blessed and garlanded</figcaption></figure>
       <figure><img src="images/urbania-side.jpg" alt="Urbania side view with sliding door open" loading="lazy" data-lb><figcaption>Wide sliding door</figcaption></figure>
@@ -1676,6 +1708,135 @@ if(!RM && matchMedia("(pointer:fine)").matches) document.querySelectorAll(".vcar
   c.addEventListener("pointermove",e=>{ const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5; c.style.transform=`perspective(1100px) rotateY(${px*6}deg) rotateX(${-py*5}deg)`; });
   c.addEventListener("pointerleave",()=>c.style.transform=""); });
 
+/* ---------- virtual tour of the real Urbania ---------- */
+(function(){
+  const stage=$("tour"), cv=$("tourcv"); if(!stage||!cv) return;
+  const SC=[
+    {id:"outside",name:"Outside · the new look",src:"images/tour-outside.jpg",d:[.5,.56,2,.9],fx:0,lo:.3,
+      spots:[{x:.62,y:.22,i:"SALAAR sun strip and amber marker lights"},{x:.5,y:.53,i:"LED aux lights in the grille"},{x:.14,y:.42,go:"welcome",t:"Step inside"},{x:.42,y:.32,go:"driver",t:"Driver cabin"}]},
+    {id:"welcome",name:"Sliding door · LED welcome step",src:"images/urbania-interior-welcome.jpg",d:[.5,.08,0,1],fx:1,lo:.3,
+      spots:[{x:.376,y:.5,i:"LED WELCOME step at the door"},{x:.55,y:.2,go:"aisle",t:"Go inside"}]},
+    {id:"aisle",name:"Aisle · starry-sky ceiling",src:"images/urbania-interior-ceiling.jpg",d:[.52,.45,0,1],fx:1,lo:.3,
+      spots:[{x:.52,y:.13,i:"Starry-sky LED ceiling"},{x:.52,y:.456,i:"Lit SALAAR sign"},{x:.78,y:.38,i:"AC vents and ambient strip lights"},{x:.36,y:.76,go:"seats",t:"Take a seat"},{x:.66,y:.9,go:"driver",t:"Driver cabin"}]},
+    {id:"seats",name:"Push-back seats",src:"images/urbania-interior-seats.jpg",d:[.92,.46,0,1],fx:1,lo:.62,
+      spots:[{x:.33,y:.6,i:"Push-back seats with armrests"},{x:.93,y:.467,i:"SALAAR sign at the rear"},{x:.58,y:.17,go:"aisle",t:"Look at the ceiling"}]},
+    {id:"driver",name:"Driver cabin",src:"images/tour-driver.jpg",d:[.5,0,1,.8],fx:0,lo:.3,
+      spots:[{x:.475,y:.3,i:"Touchscreen music system"},{x:.46,y:.72,i:"Wood-finish console with cup holders"},{x:.14,y:.82,go:"aisle",t:"Back to the cabin"}]}
+  ];
+  const byId=id=>SC.findIndex(s=>s.id===id);
+  const nameEl=$("tname"), spotsEl=$("tspots"), tip=$("ttip"), thumbs=$("tscenes");
+  thumbs.innerHTML=SC.map((s,i)=>`<button type="button" class="tsc" data-i="${i}" aria-pressed="${i===2}"><img src="${s.src}" alt="" loading="lazy"><span>${s.name.split(" · ")[0]}</span></button>`).join("");
+
+  let gl=null; try{ gl=cv.getContext("webgl",{antialias:false,premultipliedAlpha:false})||cv.getContext("experimental-webgl"); }catch(e){}
+  if(!gl) return;
+  const VS="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+  const FS=`precision mediump float;varying vec2 v;
+uniform sampler2D A,B;uniform float rA,rB,asp,mixv,t,mode,fA,fB,lA,lB;uniform vec4 dA,dB;uniform vec3 zA,zB;uniform vec2 look;
+vec3 h2r(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
+vec3 r2h(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float dep(vec2 u,vec4 d){if(d.z<.5)return clamp(length((u-d.xy)*vec2(1.,.85))*1.7,0.,1.);if(d.z<1.5)return u.y;return 1.-smoothstep(0.,1.,length((u-d.xy)/vec2(.45,.42)));}
+vec3 look2(sampler2D T,vec2 u,vec4 d,float fx,float lo){
+  float dp=dep(u,d);u+=look*(dp-.4)*.05*d.w;u-=look*.02;u=clamp(u,.002,.998);
+  vec3 c0=texture2D(T,u).rgb;vec3 h=r2h(c0);
+  float m=fx*smoothstep(lo,lo+.25,h.y)*smoothstep(lo>.4?.55:.32,lo>.4?.9:.72,h.z);
+  float ph=mode<.5?0.:(mode<1.5?fract(t*.05+.07*sin(u.y*5.-t*.8)):fract(t*.2+u.x*.6));
+  vec3 hh=h;hh.x=fract(h.x+ph);hh.z=min(1.,hh.z*(mode>1.5?1.+.25*sin(t*7.+u.y*14.):1.+.08*sin(t*2.+u.x*9.+u.y*5.)));
+  vec3 c=mix(c0,h2r(hh),m);
+  vec2 cl=floor(u*vec2(150.,200.));float r=hs(cl);
+  c+=pow(max(0.,sin(t*(1.4+r*3.)+r*40.)),30.)*step(.92,r)*m*smoothstep(.55,.9,r2h(c0).z)*.9;
+  return c;}
+vec3 sc(sampler2D T,float ia,vec3 z,vec4 d,float fx,float lo){
+  vec2 p=v-.5;float k=asp/ia;
+  if(k>1.5){
+    vec2 u=vec2(p.x*k,p.y)/(z.x*1.06)+z.yz;
+    vec2 bu=p*vec2(1.,1./k)*.9+.5;vec3 bg=vec3(0.);
+    for(int i=0;i<3;i++)for(int j=0;j<3;j++)bg+=texture2D(T,clamp(bu+vec2(float(i)-1.,float(j)-1.)*.035,.0,1.)).rgb;
+    bg=bg/9.*.38;float inside=smoothstep(.5,.47,abs(u.x-.5));
+    vec3 fg=look2(T,clamp(u,0.,1.),d,fx,lo);return mix(bg,fg,inside);}
+  vec2 f=k>1.?vec2(1.,1./k):vec2(k,1.);vec2 u=p*f/(z.x*1.06)+z.yz;return look2(T,u,d,fx,lo);}
+void main(){vec3 a=sc(A,rA,zA,dA,fA,lA);vec3 c=a;if(mixv>.001){vec3 b=sc(B,rB,zB,dB,fB,lB);c=mix(a,b,mixv);}
+  float vg=smoothstep(1.05,.3,length((v-.5)*vec2(1.,1.1)));c*=mix(.7,1.,vg);gl_FragColor=vec4(c,1.);}`;
+  function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  let prog; try{ prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); }catch(e){ console.warn("tour shader",e); return; }
+  gl.useProgram(prog);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+  const U={}; ["A","B","rA","rB","asp","mixv","t","mode","fA","fB","lA","lB","dA","dB","zA","zB","look"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+  gl.uniform1i(U.A,0); gl.uniform1i(U.B,1);
+  const tex=[], ratio=[];
+  SC.forEach((s,i)=>{ const im=new Image(); im.onload=()=>{ const tx=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      try{ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im); tex[i]=tx; ratio[i]=im.naturalWidth/im.naturalHeight; if(i===cur) stage.classList.add("live"); kick(); }catch(e){ console.warn("tour texture",e); } };
+    im.src=s.src; });
+
+  let cur=byId("aisle"), nxt=-1, mixv=0, mode=1, tr=null;
+  const zA={z:1,x:.5,y:.5}, zB={z:1.22,x:.5,y:.5};
+  let look={x:0,y:0}, tgt={x:0,y:0}, drag=null, lastUser=-1e9, gyro=false, visible=false, raf=0, t0=performance.now(), last=t0, autoOn=false, autoT=0;
+  function fit(i){ const r=stage.getBoundingClientRect(), asp=r.width/r.height, k=asp/(ratio[i]||.75); return {k,f:k>1.5?[k,1]:(k>1?[1,1/k]:[k,1]),W:r.width,H:r.height}; }
+  function clampC(i,z){ const F=fit(i), hx=F.f[0]/(z.z*1.06)/2, hy=F.f[1]/(z.z*1.06)/2; if(F.k<=1.5){ z.x=Math.min(1-hx,Math.max(hx,z.x)); } z.y=Math.min(1-hy,Math.max(hy,z.y)); }
+  function toScreen(i,z,ux,uy){ const F=fit(i), s=z.z*1.06; return [((ux+look.x*.02-z.x)*s/F.f[0]+.5)*F.W, ((uy+look.y*.02-z.y)*s/F.f[1]+.5)*F.H]; }
+
+  function drawSpots(){ const s=SC[cur];
+    spotsEl.innerHTML=s.spots.map((p,j)=>p.go?`<button type="button" class="tsp go" data-j="${j}"><i></i><span>${p.t}</span></button>`:`<button type="button" class="tsp info" data-j="${j}" aria-label="${p.i}"><i></i></button>`).join("");
+    nameEl.textContent=s.name; thumbs.querySelectorAll(".tsc").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur)); placeSpots(); }
+  function placeSpots(){ const btns=spotsEl.children, s=SC[cur]; if(!btns.length) return;
+    for(let j=0;j<btns.length;j++){ const p=s.spots[j], [x,y]=toScreen(cur,zA,p.x,p.y), b=btns[j]; const off=x<-10||y<-10||x>stage.clientWidth+10||y>stage.clientHeight+10;
+      b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.style.opacity=(tr||off)?0:1; b.style.pointerEvents=(tr||off)?"none":"auto"; b.classList.toggle("flip",x>stage.clientWidth*.62); } }
+  let tipT=0; function showTip(txt){ tip.textContent=txt; tip.classList.add("on"); clearTimeout(tipT); tipT=setTimeout(()=>tip.classList.remove("on"),2600); }
+  function go(i,from){ if(i===cur||tr||!tex[i]) return; nxt=i; Object.assign(zB,{z:1.22,x:.5,y:.5}); clampC(i,zB);
+    tr={t:0,fx:from?from.x:.5,fy:from?from.y:.5}; tip.classList.remove("on"); placeSpots(); kick(); }
+  spotsEl.addEventListener("click",e=>{ const b=e.target.closest(".tsp"); if(!b) return; const p=SC[cur].spots[+b.dataset.j]; stopAuto();
+    if(p.go) go(byId(p.go),p); else showTip(p.i); });
+  thumbs.addEventListener("click",e=>{ const b=e.target.closest(".tsc"); if(!b) return; stopAuto(); go(+b.dataset.i); });
+  document.querySelectorAll("[data-lmode]").forEach(b=>b.addEventListener("click",()=>{ mode=+b.dataset.lmode; document.querySelectorAll("[data-lmode]").forEach(x=>x.setAttribute("aria-pressed",x===b)); kick(); }));
+  const autoB=$("tauto"); const ORDER=["outside","welcome","aisle","seats","driver"].map(byId);
+  function stopAuto(){ autoOn=false; autoB.setAttribute("aria-pressed","false"); autoB.textContent="Auto tour"; }
+  autoB.addEventListener("click",()=>{ autoOn=!autoOn; autoB.setAttribute("aria-pressed",autoOn); autoB.textContent=autoOn?"Stop tour":"Auto tour"; autoT=99; kick(); });
+
+  // look around: drag, keys, tilt
+  stage.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; drag={x:e.clientX,y:e.clientY,lx:tgt.x,ly:tgt.y}; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove",e=>{ if(!drag) return; const r=stage.getBoundingClientRect(); tgt.x=Math.max(-1,Math.min(1,drag.lx-(e.clientX-drag.x)/r.width*2.4)); tgt.y=Math.max(-1,Math.min(1,drag.ly-(e.clientY-drag.y)/r.height*2.4)); lastUser=performance.now(); kick(); });
+  const up=()=>{ drag=null; }; stage.addEventListener("pointerup",up); stage.addEventListener("pointercancel",up);
+  stage.addEventListener("keydown",e=>{ const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[e.key]; if(!k) return; e.preventDefault(); tgt.x=Math.max(-1,Math.min(1,tgt.x+k[0])); tgt.y=Math.max(-1,Math.min(1,tgt.y+k[1])); lastUser=performance.now(); kick(); });
+  const mot=$("tmotion");
+  if(typeof DeviceOrientationEvent!=="undefined" && matchMedia("(pointer:coarse)").matches){ mot.hidden=false;
+    mot.addEventListener("click",async()=>{ try{ if(typeof DeviceOrientationEvent.requestPermission==="function"){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=="granted") throw 0; }
+        gyro=!gyro; mot.setAttribute("aria-pressed",gyro); mot.textContent=gyro?"Tilt on":"Tilt to look";
+        if(gyro) addEventListener("deviceorientation",onTilt); else removeEventListener("deviceorientation",onTilt); }
+      catch(e){ showTip("Tilt is not available here. Drag to look around instead."); } }); }
+  function onTilt(e){ if(e.gamma==null) return; tgt.x=Math.max(-1,Math.min(1,e.gamma/22)); tgt.y=Math.max(-1,Math.min(1,(e.beta-50)/22)); lastUser=performance.now(); kick(); }
+  const full=$("tfull");
+  if(document.fullscreenEnabled&&stage.requestFullscreen){ full.addEventListener("click",()=>{ if(document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen().catch(()=>showTip("Full screen is not available here.")); }); }
+  else full.hidden=true;
+  document.addEventListener("fullscreenchange",()=>{ full.textContent=document.fullscreenElement?"Exit full screen":"Full screen"; size(); });
+
+  function size(){ const d=Math.min(devicePixelRatio||1,1.5), r=stage.getBoundingClientRect(); cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); gl.viewport(0,0,cv.width,cv.height); clampC(cur,zA); kick(); }
+  addEventListener("resize",size);
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-t0)/1000;
+    if(!RM&&now-lastUser>3500&&!gyro&&!drag){ tgt.x=Math.sin(t*.35)*.55; tgt.y=Math.sin(t*.27)*.3; }
+    look.x+=(tgt.x-look.x)*Math.min(1,dt*(drag?10:2.2)); look.y+=(tgt.y-look.y)*Math.min(1,dt*(drag?10:2.2));
+    if(tr){ tr.t+=dt/1.15; const k=Math.min(1,tr.t), e=ease(k);
+      zA.z=1+e*.55; zA.x+= (tr.fx-zA.x)*Math.min(1,dt*3); zA.y+=(tr.fy-zA.y)*Math.min(1,dt*3); clampC(cur,zA);
+      mixv=Math.max(0,Math.min(1,(k-.3)/.6)); zB.z=1.22-.22*ease(Math.max(0,(k-.3)/.7));
+      if(k>=1){ cur=nxt; nxt=-1; Object.assign(zA,{z:zB.z,x:zB.x,y:zB.y}); mixv=0; tr=null; drawSpots(); } }
+    if(autoOn&&!tr){ autoT+=dt; if(autoT>8){ autoT=0; const n=ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]; go(n); } }
+    const r=stage.getBoundingClientRect();
+    gl.uniform1f(U.asp,r.width/r.height); gl.uniform1f(U.t,RM?2:t); gl.uniform1f(U.mode,mode); gl.uniform2f(U.look,look.x,look.y); gl.uniform1f(U.mixv,mixv);
+    const set=(i,z,pre)=>{ const s=SC[i]; gl.uniform1f(U["r"+pre],ratio[i]||.75); gl.uniform4f(U["d"+pre],...s.d); gl.uniform3f(U["z"+pre],z.z,z.x,z.y); gl.uniform1f(U["f"+pre],s.fx); gl.uniform1f(U["l"+pre],s.lo); };
+    if(tex[cur]){ gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex[cur]); set(cur,zA,"A"); }
+    if(nxt>=0&&tex[nxt]){ gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,tex[nxt]); set(nxt,zB,"B"); } else { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,tex[cur]||null); set(cur,zA,"B"); }
+    if(tex[cur]) gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    placeSpots(); }
+  function loop(now){ cancelAnimationFrame(raf); if(!visible||document.hidden) return; frame(now); if(!RM||tr||drag) raf=requestAnimationFrame(loop); }
+  function kick(){ if(visible){ last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
+  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible) kick(); }).observe(stage);
+  document.addEventListener("visibilitychange",kick);
+  stage.tabIndex=0; size(); drawSpots();
+})();
+
 /* ---------- 3D ---------- */
 if(!window.THREE) return;
 const T=THREE;
@@ -1997,7 +2158,7 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sstep=t=>t*t*(3-2*t);
 
 /* ===== SHOWROOM ===== */
 (function show(){
-  const stage=$("stage"), cv=$("show");
+  const stage=$("stage"), cv=$("show"); if(!stage) return;
   const R=makeRenderer(cv,true); if(!R) return; R.setClearColor(0,0);
   const env=envFor(R);
   const scene=new T.Scene(), cam=new T.PerspectiveCamera(32,4/3,.1,100);
